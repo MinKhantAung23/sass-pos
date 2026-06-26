@@ -39,6 +39,11 @@ export type Tenant = $Result.DefaultSelection<Prisma.$TenantPayload>
  */
 export type TenantSetting = $Result.DefaultSelection<Prisma.$TenantSettingPayload>
 /**
+ * Model PlatformSetting
+ * 
+ */
+export type PlatformSetting = $Result.DefaultSelection<Prisma.$PlatformSettingPayload>
+/**
  * Model Branch
  * 
  */
@@ -329,6 +334,11 @@ export type AuditLog = $Result.DefaultSelection<Prisma.$AuditLogPayload>
  */
 export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
 /**
+ * Model TenantPayment
+ * 
+ */
+export type TenantPayment = $Result.DefaultSelection<Prisma.$TenantPaymentPayload>
+/**
  * Model CustomerAddress
  * 
  */
@@ -559,6 +569,16 @@ export class PrismaClient<
     * ```
     */
   get tenantSetting(): Prisma.TenantSettingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.platformSetting`: Exposes CRUD operations for the **PlatformSetting** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlatformSettings
+    * const platformSettings = await prisma.platformSetting.findMany()
+    * ```
+    */
+  get platformSetting(): Prisma.PlatformSettingDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.branch`: Exposes CRUD operations for the **Branch** model.
@@ -1141,6 +1161,16 @@ export class PrismaClient<
   get notification(): Prisma.NotificationDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.tenantPayment`: Exposes CRUD operations for the **TenantPayment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TenantPayments
+    * const tenantPayments = await prisma.tenantPayment.findMany()
+    * ```
+    */
+  get tenantPayment(): Prisma.TenantPaymentDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.customerAddress`: Exposes CRUD operations for the **CustomerAddress** model.
     * Example usage:
     * ```ts
@@ -1698,6 +1728,7 @@ export namespace Prisma {
     TenantAddOn: 'TenantAddOn',
     Tenant: 'Tenant',
     TenantSetting: 'TenantSetting',
+    PlatformSetting: 'PlatformSetting',
     Branch: 'Branch',
     Role: 'Role',
     Permission: 'Permission',
@@ -1756,6 +1787,7 @@ export namespace Prisma {
     ReceiptTemplate: 'ReceiptTemplate',
     AuditLog: 'AuditLog',
     Notification: 'Notification',
+    TenantPayment: 'TenantPayment',
     CustomerAddress: 'CustomerAddress',
     Banner: 'Banner',
     FlashSale: 'FlashSale',
@@ -1783,7 +1815,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "subscriptionPlan" | "addOn" | "tenantAddOn" | "tenant" | "tenantSetting" | "branch" | "role" | "permission" | "rolePermission" | "user" | "userBranch" | "accountProvider" | "userSession" | "otpVerification" | "posDevice" | "brand" | "kdsStation" | "category" | "product" | "productVariant" | "productImage" | "productOption" | "productOptionValue" | "variantOptionValue" | "productModifier" | "productModifierOption" | "productModifierMapping" | "productRecipe" | "serializedItem" | "supplier" | "purchaseOrder" | "purchaseOrderItem" | "stockBatch" | "stockTransfer" | "stockTransferItem" | "stockAdjustment" | "stockAdjustmentItem" | "inventoryCount" | "inventoryCountItem" | "stockMovement" | "customer" | "customerTransaction" | "customerCreditPayment" | "loyaltyProgram" | "loyaltyHistory" | "tax" | "productTax" | "discount" | "coupon" | "paymentMethod" | "shift" | "order" | "orderItem" | "orderItemBatch" | "orderItemModifier" | "payment" | "refund" | "installmentPlan" | "installmentPayment" | "shipment" | "receiptTemplate" | "auditLog" | "notification" | "customerAddress" | "banner" | "flashSale" | "flashSaleItem" | "shoppingCart" | "cartItem" | "wishlist" | "shippingZone" | "shippingRate" | "paymentGatewayLog" | "apiKey" | "dailySalesSummary"
+      modelProps: "subscriptionPlan" | "addOn" | "tenantAddOn" | "tenant" | "tenantSetting" | "platformSetting" | "branch" | "role" | "permission" | "rolePermission" | "user" | "userBranch" | "accountProvider" | "userSession" | "otpVerification" | "posDevice" | "brand" | "kdsStation" | "category" | "product" | "productVariant" | "productImage" | "productOption" | "productOptionValue" | "variantOptionValue" | "productModifier" | "productModifierOption" | "productModifierMapping" | "productRecipe" | "serializedItem" | "supplier" | "purchaseOrder" | "purchaseOrderItem" | "stockBatch" | "stockTransfer" | "stockTransferItem" | "stockAdjustment" | "stockAdjustmentItem" | "inventoryCount" | "inventoryCountItem" | "stockMovement" | "customer" | "customerTransaction" | "customerCreditPayment" | "loyaltyProgram" | "loyaltyHistory" | "tax" | "productTax" | "discount" | "coupon" | "paymentMethod" | "shift" | "order" | "orderItem" | "orderItemBatch" | "orderItemModifier" | "payment" | "refund" | "installmentPlan" | "installmentPayment" | "shipment" | "receiptTemplate" | "auditLog" | "notification" | "tenantPayment" | "customerAddress" | "banner" | "flashSale" | "flashSaleItem" | "shoppingCart" | "cartItem" | "wishlist" | "shippingZone" | "shippingRate" | "paymentGatewayLog" | "apiKey" | "dailySalesSummary"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2154,6 +2186,80 @@ export namespace Prisma {
           count: {
             args: Prisma.TenantSettingCountArgs<ExtArgs>
             result: $Utils.Optional<TenantSettingCountAggregateOutputType> | number
+          }
+        }
+      }
+      PlatformSetting: {
+        payload: Prisma.$PlatformSettingPayload<ExtArgs>
+        fields: Prisma.PlatformSettingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlatformSettingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlatformSettingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload>
+          }
+          findFirst: {
+            args: Prisma.PlatformSettingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlatformSettingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload>
+          }
+          findMany: {
+            args: Prisma.PlatformSettingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload>[]
+          }
+          create: {
+            args: Prisma.PlatformSettingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload>
+          }
+          createMany: {
+            args: Prisma.PlatformSettingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlatformSettingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload>[]
+          }
+          delete: {
+            args: Prisma.PlatformSettingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload>
+          }
+          update: {
+            args: Prisma.PlatformSettingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload>
+          }
+          deleteMany: {
+            args: Prisma.PlatformSettingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlatformSettingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PlatformSettingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload>[]
+          }
+          upsert: {
+            args: Prisma.PlatformSettingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformSettingPayload>
+          }
+          aggregate: {
+            args: Prisma.PlatformSettingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlatformSetting>
+          }
+          groupBy: {
+            args: Prisma.PlatformSettingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlatformSettingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlatformSettingCountArgs<ExtArgs>
+            result: $Utils.Optional<PlatformSettingCountAggregateOutputType> | number
           }
         }
       }
@@ -6449,6 +6555,80 @@ export namespace Prisma {
           }
         }
       }
+      TenantPayment: {
+        payload: Prisma.$TenantPaymentPayload<ExtArgs>
+        fields: Prisma.TenantPaymentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TenantPaymentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TenantPaymentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload>
+          }
+          findFirst: {
+            args: Prisma.TenantPaymentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TenantPaymentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload>
+          }
+          findMany: {
+            args: Prisma.TenantPaymentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload>[]
+          }
+          create: {
+            args: Prisma.TenantPaymentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload>
+          }
+          createMany: {
+            args: Prisma.TenantPaymentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TenantPaymentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload>[]
+          }
+          delete: {
+            args: Prisma.TenantPaymentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload>
+          }
+          update: {
+            args: Prisma.TenantPaymentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload>
+          }
+          deleteMany: {
+            args: Prisma.TenantPaymentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TenantPaymentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TenantPaymentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload>[]
+          }
+          upsert: {
+            args: Prisma.TenantPaymentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantPaymentPayload>
+          }
+          aggregate: {
+            args: Prisma.TenantPaymentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTenantPayment>
+          }
+          groupBy: {
+            args: Prisma.TenantPaymentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TenantPaymentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TenantPaymentCountArgs<ExtArgs>
+            result: $Utils.Optional<TenantPaymentCountAggregateOutputType> | number
+          }
+        }
+      }
       CustomerAddress: {
         payload: Prisma.$CustomerAddressPayload<ExtArgs>
         fields: Prisma.CustomerAddressFieldRefs
@@ -7450,6 +7630,7 @@ export namespace Prisma {
     tenantAddOn?: TenantAddOnOmit
     tenant?: TenantOmit
     tenantSetting?: TenantSettingOmit
+    platformSetting?: PlatformSettingOmit
     branch?: BranchOmit
     role?: RoleOmit
     permission?: PermissionOmit
@@ -7508,6 +7689,7 @@ export namespace Prisma {
     receiptTemplate?: ReceiptTemplateOmit
     auditLog?: AuditLogOmit
     notification?: NotificationOmit
+    tenantPayment?: TenantPaymentOmit
     customerAddress?: CustomerAddressOmit
     banner?: BannerOmit
     flashSale?: FlashSaleOmit
@@ -7601,10 +7783,12 @@ export namespace Prisma {
 
   export type SubscriptionPlanCountOutputType = {
     tenants: number
+    payments: number
   }
 
   export type SubscriptionPlanCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tenants?: boolean | SubscriptionPlanCountOutputTypeCountTenantsArgs
+    payments?: boolean | SubscriptionPlanCountOutputTypeCountPaymentsArgs
   }
 
   // Custom InputTypes
@@ -7623,6 +7807,13 @@ export namespace Prisma {
    */
   export type SubscriptionPlanCountOutputTypeCountTenantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TenantWhereInput
+  }
+
+  /**
+   * SubscriptionPlanCountOutputType without action
+   */
+  export type SubscriptionPlanCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TenantPaymentWhereInput
   }
 
 
@@ -7662,6 +7853,7 @@ export namespace Prisma {
    */
 
   export type TenantCountOutputType = {
+    payments: number
     addOns: number
     branches: number
     roles: number
@@ -7703,6 +7895,7 @@ export namespace Prisma {
   }
 
   export type TenantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    payments?: boolean | TenantCountOutputTypeCountPaymentsArgs
     addOns?: boolean | TenantCountOutputTypeCountAddOnsArgs
     branches?: boolean | TenantCountOutputTypeCountBranchesArgs
     roles?: boolean | TenantCountOutputTypeCountRolesArgs
@@ -7752,6 +7945,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the TenantCountOutputType
      */
     select?: TenantCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TenantCountOutputType without action
+   */
+  export type TenantCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TenantPaymentWhereInput
   }
 
   /**
@@ -9650,6 +9850,8 @@ export namespace Prisma {
     maxUsers: number | null
     maxProducts: number | null
     billingCycle: string | null
+    allowImages: boolean | null
+    allowEmailReceipts: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -9662,6 +9864,8 @@ export namespace Prisma {
     maxUsers: number | null
     maxProducts: number | null
     billingCycle: string | null
+    allowImages: boolean | null
+    allowEmailReceipts: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -9674,6 +9878,8 @@ export namespace Prisma {
     maxUsers: number
     maxProducts: number
     billingCycle: number
+    allowImages: number
+    allowEmailReceipts: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -9702,6 +9908,8 @@ export namespace Prisma {
     maxUsers?: true
     maxProducts?: true
     billingCycle?: true
+    allowImages?: true
+    allowEmailReceipts?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -9714,6 +9922,8 @@ export namespace Prisma {
     maxUsers?: true
     maxProducts?: true
     billingCycle?: true
+    allowImages?: true
+    allowEmailReceipts?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -9726,6 +9936,8 @@ export namespace Prisma {
     maxUsers?: true
     maxProducts?: true
     billingCycle?: true
+    allowImages?: true
+    allowEmailReceipts?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -9825,6 +10037,8 @@ export namespace Prisma {
     maxUsers: number
     maxProducts: number
     billingCycle: string
+    allowImages: boolean
+    allowEmailReceipts: boolean
     createdAt: Date
     updatedAt: Date
     _count: SubscriptionPlanCountAggregateOutputType | null
@@ -9856,9 +10070,12 @@ export namespace Prisma {
     maxUsers?: boolean
     maxProducts?: boolean
     billingCycle?: boolean
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     tenants?: boolean | SubscriptionPlan$tenantsArgs<ExtArgs>
+    payments?: boolean | SubscriptionPlan$paymentsArgs<ExtArgs>
     _count?: boolean | SubscriptionPlanCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["subscriptionPlan"]>
 
@@ -9870,6 +10087,8 @@ export namespace Prisma {
     maxUsers?: boolean
     maxProducts?: boolean
     billingCycle?: boolean
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["subscriptionPlan"]>
@@ -9882,6 +10101,8 @@ export namespace Prisma {
     maxUsers?: boolean
     maxProducts?: boolean
     billingCycle?: boolean
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["subscriptionPlan"]>
@@ -9894,13 +10115,16 @@ export namespace Prisma {
     maxUsers?: boolean
     maxProducts?: boolean
     billingCycle?: boolean
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type SubscriptionPlanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "price" | "maxBranches" | "maxUsers" | "maxProducts" | "billingCycle" | "createdAt" | "updatedAt", ExtArgs["result"]["subscriptionPlan"]>
+  export type SubscriptionPlanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "price" | "maxBranches" | "maxUsers" | "maxProducts" | "billingCycle" | "allowImages" | "allowEmailReceipts" | "createdAt" | "updatedAt", ExtArgs["result"]["subscriptionPlan"]>
   export type SubscriptionPlanInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tenants?: boolean | SubscriptionPlan$tenantsArgs<ExtArgs>
+    payments?: boolean | SubscriptionPlan$paymentsArgs<ExtArgs>
     _count?: boolean | SubscriptionPlanCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SubscriptionPlanIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -9910,6 +10134,7 @@ export namespace Prisma {
     name: "SubscriptionPlan"
     objects: {
       tenants: Prisma.$TenantPayload<ExtArgs>[]
+      payments: Prisma.$TenantPaymentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9919,6 +10144,8 @@ export namespace Prisma {
       maxUsers: number
       maxProducts: number
       billingCycle: string
+      allowImages: boolean
+      allowEmailReceipts: boolean
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["subscriptionPlan"]>
@@ -10316,6 +10543,7 @@ export namespace Prisma {
   export interface Prisma__SubscriptionPlanClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     tenants<T extends SubscriptionPlan$tenantsArgs<ExtArgs> = {}>(args?: Subset<T, SubscriptionPlan$tenantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    payments<T extends SubscriptionPlan$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, SubscriptionPlan$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10352,6 +10580,8 @@ export namespace Prisma {
     readonly maxUsers: FieldRef<"SubscriptionPlan", 'Int'>
     readonly maxProducts: FieldRef<"SubscriptionPlan", 'Int'>
     readonly billingCycle: FieldRef<"SubscriptionPlan", 'String'>
+    readonly allowImages: FieldRef<"SubscriptionPlan", 'Boolean'>
+    readonly allowEmailReceipts: FieldRef<"SubscriptionPlan", 'Boolean'>
     readonly createdAt: FieldRef<"SubscriptionPlan", 'DateTime'>
     readonly updatedAt: FieldRef<"SubscriptionPlan", 'DateTime'>
   }
@@ -10768,6 +10998,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TenantScalarFieldEnum | TenantScalarFieldEnum[]
+  }
+
+  /**
+   * SubscriptionPlan.payments
+   */
+  export type SubscriptionPlan$paymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    where?: TenantPaymentWhereInput
+    orderBy?: TenantPaymentOrderByWithRelationInput | TenantPaymentOrderByWithRelationInput[]
+    cursor?: TenantPaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TenantPaymentScalarFieldEnum | TenantPaymentScalarFieldEnum[]
   }
 
   /**
@@ -13017,6 +13271,7 @@ export namespace Prisma {
     status: string | null
     planId: string | null
     trialEndsAt: Date | null
+    planExpiresAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -13034,6 +13289,7 @@ export namespace Prisma {
     status: string | null
     planId: string | null
     trialEndsAt: Date | null
+    planExpiresAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -13051,6 +13307,7 @@ export namespace Prisma {
     status: number
     planId: number
     trialEndsAt: number
+    planExpiresAt: number
     createdAt: number
     updatedAt: number
     deletedAt: number
@@ -13070,6 +13327,7 @@ export namespace Prisma {
     status?: true
     planId?: true
     trialEndsAt?: true
+    planExpiresAt?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -13087,6 +13345,7 @@ export namespace Prisma {
     status?: true
     planId?: true
     trialEndsAt?: true
+    planExpiresAt?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -13104,6 +13363,7 @@ export namespace Prisma {
     status?: true
     planId?: true
     trialEndsAt?: true
+    planExpiresAt?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -13194,6 +13454,7 @@ export namespace Prisma {
     status: string
     planId: string
     trialEndsAt: Date | null
+    planExpiresAt: Date | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -13228,11 +13489,13 @@ export namespace Prisma {
     status?: boolean
     planId?: boolean
     trialEndsAt?: boolean
+    planExpiresAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
     plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
     settings?: boolean | Tenant$settingsArgs<ExtArgs>
+    payments?: boolean | Tenant$paymentsArgs<ExtArgs>
     addOns?: boolean | Tenant$addOnsArgs<ExtArgs>
     branches?: boolean | Tenant$branchesArgs<ExtArgs>
     roles?: boolean | Tenant$rolesArgs<ExtArgs>
@@ -13286,6 +13549,7 @@ export namespace Prisma {
     status?: boolean
     planId?: boolean
     trialEndsAt?: boolean
+    planExpiresAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -13304,6 +13568,7 @@ export namespace Prisma {
     status?: boolean
     planId?: boolean
     trialEndsAt?: boolean
+    planExpiresAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -13322,15 +13587,17 @@ export namespace Prisma {
     status?: boolean
     planId?: boolean
     trialEndsAt?: boolean
+    planExpiresAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
   }
 
-  export type TenantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyName" | "slug" | "businessEmail" | "businessPhone" | "logoUrl" | "currency" | "timezone" | "status" | "planId" | "trialEndsAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["tenant"]>
+  export type TenantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyName" | "slug" | "businessEmail" | "businessPhone" | "logoUrl" | "currency" | "timezone" | "status" | "planId" | "trialEndsAt" | "planExpiresAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["tenant"]>
   export type TenantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
     settings?: boolean | Tenant$settingsArgs<ExtArgs>
+    payments?: boolean | Tenant$paymentsArgs<ExtArgs>
     addOns?: boolean | Tenant$addOnsArgs<ExtArgs>
     branches?: boolean | Tenant$branchesArgs<ExtArgs>
     roles?: boolean | Tenant$rolesArgs<ExtArgs>
@@ -13383,6 +13650,7 @@ export namespace Prisma {
     objects: {
       plan: Prisma.$SubscriptionPlanPayload<ExtArgs>
       settings: Prisma.$TenantSettingPayload<ExtArgs> | null
+      payments: Prisma.$TenantPaymentPayload<ExtArgs>[]
       addOns: Prisma.$TenantAddOnPayload<ExtArgs>[]
       branches: Prisma.$BranchPayload<ExtArgs>[]
       roles: Prisma.$RolePayload<ExtArgs>[]
@@ -13434,6 +13702,7 @@ export namespace Prisma {
       status: string
       planId: string
       trialEndsAt: Date | null
+      planExpiresAt: Date | null
       createdAt: Date
       updatedAt: Date
       deletedAt: Date | null
@@ -13833,6 +14102,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     plan<T extends SubscriptionPlanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SubscriptionPlanDefaultArgs<ExtArgs>>): Prisma__SubscriptionPlanClient<$Result.GetResult<Prisma.$SubscriptionPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     settings<T extends Tenant$settingsArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$settingsArgs<ExtArgs>>): Prisma__TenantSettingClient<$Result.GetResult<Prisma.$TenantSettingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    payments<T extends Tenant$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     addOns<T extends Tenant$addOnsArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$addOnsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantAddOnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     branches<T extends Tenant$branchesArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$branchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     roles<T extends Tenant$rolesArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -13911,6 +14181,7 @@ export namespace Prisma {
     readonly status: FieldRef<"Tenant", 'String'>
     readonly planId: FieldRef<"Tenant", 'String'>
     readonly trialEndsAt: FieldRef<"Tenant", 'DateTime'>
+    readonly planExpiresAt: FieldRef<"Tenant", 'DateTime'>
     readonly createdAt: FieldRef<"Tenant", 'DateTime'>
     readonly updatedAt: FieldRef<"Tenant", 'DateTime'>
     readonly deletedAt: FieldRef<"Tenant", 'DateTime'>
@@ -14331,6 +14602,30 @@ export namespace Prisma {
      */
     include?: TenantSettingInclude<ExtArgs> | null
     where?: TenantSettingWhereInput
+  }
+
+  /**
+   * Tenant.payments
+   */
+  export type Tenant$paymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    where?: TenantPaymentWhereInput
+    orderBy?: TenantPaymentOrderByWithRelationInput | TenantPaymentOrderByWithRelationInput[]
+    cursor?: TenantPaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TenantPaymentScalarFieldEnum | TenantPaymentScalarFieldEnum[]
   }
 
   /**
@@ -16350,6 +16645,993 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: TenantSettingInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PlatformSetting
+   */
+
+  export type AggregatePlatformSetting = {
+    _count: PlatformSettingCountAggregateOutputType | null
+    _min: PlatformSettingMinAggregateOutputType | null
+    _max: PlatformSettingMaxAggregateOutputType | null
+  }
+
+  export type PlatformSettingMinAggregateOutputType = {
+    id: string | null
+    privacyPolicy: string | null
+    termsOfService: string | null
+    updatedAt: Date | null
+  }
+
+  export type PlatformSettingMaxAggregateOutputType = {
+    id: string | null
+    privacyPolicy: string | null
+    termsOfService: string | null
+    updatedAt: Date | null
+  }
+
+  export type PlatformSettingCountAggregateOutputType = {
+    id: number
+    privacyPolicy: number
+    termsOfService: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PlatformSettingMinAggregateInputType = {
+    id?: true
+    privacyPolicy?: true
+    termsOfService?: true
+    updatedAt?: true
+  }
+
+  export type PlatformSettingMaxAggregateInputType = {
+    id?: true
+    privacyPolicy?: true
+    termsOfService?: true
+    updatedAt?: true
+  }
+
+  export type PlatformSettingCountAggregateInputType = {
+    id?: true
+    privacyPolicy?: true
+    termsOfService?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PlatformSettingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformSetting to aggregate.
+     */
+    where?: PlatformSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformSettings to fetch.
+     */
+    orderBy?: PlatformSettingOrderByWithRelationInput | PlatformSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlatformSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlatformSettings
+    **/
+    _count?: true | PlatformSettingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlatformSettingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlatformSettingMaxAggregateInputType
+  }
+
+  export type GetPlatformSettingAggregateType<T extends PlatformSettingAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlatformSetting]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlatformSetting[P]>
+      : GetScalarType<T[P], AggregatePlatformSetting[P]>
+  }
+
+
+
+
+  export type PlatformSettingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformSettingWhereInput
+    orderBy?: PlatformSettingOrderByWithAggregationInput | PlatformSettingOrderByWithAggregationInput[]
+    by: PlatformSettingScalarFieldEnum[] | PlatformSettingScalarFieldEnum
+    having?: PlatformSettingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlatformSettingCountAggregateInputType | true
+    _min?: PlatformSettingMinAggregateInputType
+    _max?: PlatformSettingMaxAggregateInputType
+  }
+
+  export type PlatformSettingGroupByOutputType = {
+    id: string
+    privacyPolicy: string | null
+    termsOfService: string | null
+    updatedAt: Date
+    _count: PlatformSettingCountAggregateOutputType | null
+    _min: PlatformSettingMinAggregateOutputType | null
+    _max: PlatformSettingMaxAggregateOutputType | null
+  }
+
+  type GetPlatformSettingGroupByPayload<T extends PlatformSettingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlatformSettingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlatformSettingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlatformSettingGroupByOutputType[P]>
+            : GetScalarType<T[P], PlatformSettingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlatformSettingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    privacyPolicy?: boolean
+    termsOfService?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["platformSetting"]>
+
+  export type PlatformSettingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    privacyPolicy?: boolean
+    termsOfService?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["platformSetting"]>
+
+  export type PlatformSettingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    privacyPolicy?: boolean
+    termsOfService?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["platformSetting"]>
+
+  export type PlatformSettingSelectScalar = {
+    id?: boolean
+    privacyPolicy?: boolean
+    termsOfService?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PlatformSettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "privacyPolicy" | "termsOfService" | "updatedAt", ExtArgs["result"]["platformSetting"]>
+
+  export type $PlatformSettingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlatformSetting"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      privacyPolicy: string | null
+      termsOfService: string | null
+      updatedAt: Date
+    }, ExtArgs["result"]["platformSetting"]>
+    composites: {}
+  }
+
+  type PlatformSettingGetPayload<S extends boolean | null | undefined | PlatformSettingDefaultArgs> = $Result.GetResult<Prisma.$PlatformSettingPayload, S>
+
+  type PlatformSettingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PlatformSettingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PlatformSettingCountAggregateInputType | true
+    }
+
+  export interface PlatformSettingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlatformSetting'], meta: { name: 'PlatformSetting' } }
+    /**
+     * Find zero or one PlatformSetting that matches the filter.
+     * @param {PlatformSettingFindUniqueArgs} args - Arguments to find a PlatformSetting
+     * @example
+     * // Get one PlatformSetting
+     * const platformSetting = await prisma.platformSetting.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlatformSettingFindUniqueArgs>(args: SelectSubset<T, PlatformSettingFindUniqueArgs<ExtArgs>>): Prisma__PlatformSettingClient<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PlatformSetting that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PlatformSettingFindUniqueOrThrowArgs} args - Arguments to find a PlatformSetting
+     * @example
+     * // Get one PlatformSetting
+     * const platformSetting = await prisma.platformSetting.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlatformSettingFindUniqueOrThrowArgs>(args: SelectSubset<T, PlatformSettingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlatformSettingClient<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlatformSetting that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformSettingFindFirstArgs} args - Arguments to find a PlatformSetting
+     * @example
+     * // Get one PlatformSetting
+     * const platformSetting = await prisma.platformSetting.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlatformSettingFindFirstArgs>(args?: SelectSubset<T, PlatformSettingFindFirstArgs<ExtArgs>>): Prisma__PlatformSettingClient<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlatformSetting that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformSettingFindFirstOrThrowArgs} args - Arguments to find a PlatformSetting
+     * @example
+     * // Get one PlatformSetting
+     * const platformSetting = await prisma.platformSetting.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlatformSettingFindFirstOrThrowArgs>(args?: SelectSubset<T, PlatformSettingFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlatformSettingClient<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PlatformSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformSettingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlatformSettings
+     * const platformSettings = await prisma.platformSetting.findMany()
+     * 
+     * // Get first 10 PlatformSettings
+     * const platformSettings = await prisma.platformSetting.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const platformSettingWithIdOnly = await prisma.platformSetting.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlatformSettingFindManyArgs>(args?: SelectSubset<T, PlatformSettingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PlatformSetting.
+     * @param {PlatformSettingCreateArgs} args - Arguments to create a PlatformSetting.
+     * @example
+     * // Create one PlatformSetting
+     * const PlatformSetting = await prisma.platformSetting.create({
+     *   data: {
+     *     // ... data to create a PlatformSetting
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlatformSettingCreateArgs>(args: SelectSubset<T, PlatformSettingCreateArgs<ExtArgs>>): Prisma__PlatformSettingClient<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PlatformSettings.
+     * @param {PlatformSettingCreateManyArgs} args - Arguments to create many PlatformSettings.
+     * @example
+     * // Create many PlatformSettings
+     * const platformSetting = await prisma.platformSetting.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlatformSettingCreateManyArgs>(args?: SelectSubset<T, PlatformSettingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlatformSettings and returns the data saved in the database.
+     * @param {PlatformSettingCreateManyAndReturnArgs} args - Arguments to create many PlatformSettings.
+     * @example
+     * // Create many PlatformSettings
+     * const platformSetting = await prisma.platformSetting.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlatformSettings and only return the `id`
+     * const platformSettingWithIdOnly = await prisma.platformSetting.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlatformSettingCreateManyAndReturnArgs>(args?: SelectSubset<T, PlatformSettingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PlatformSetting.
+     * @param {PlatformSettingDeleteArgs} args - Arguments to delete one PlatformSetting.
+     * @example
+     * // Delete one PlatformSetting
+     * const PlatformSetting = await prisma.platformSetting.delete({
+     *   where: {
+     *     // ... filter to delete one PlatformSetting
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlatformSettingDeleteArgs>(args: SelectSubset<T, PlatformSettingDeleteArgs<ExtArgs>>): Prisma__PlatformSettingClient<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PlatformSetting.
+     * @param {PlatformSettingUpdateArgs} args - Arguments to update one PlatformSetting.
+     * @example
+     * // Update one PlatformSetting
+     * const platformSetting = await prisma.platformSetting.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlatformSettingUpdateArgs>(args: SelectSubset<T, PlatformSettingUpdateArgs<ExtArgs>>): Prisma__PlatformSettingClient<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PlatformSettings.
+     * @param {PlatformSettingDeleteManyArgs} args - Arguments to filter PlatformSettings to delete.
+     * @example
+     * // Delete a few PlatformSettings
+     * const { count } = await prisma.platformSetting.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlatformSettingDeleteManyArgs>(args?: SelectSubset<T, PlatformSettingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformSettingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlatformSettings
+     * const platformSetting = await prisma.platformSetting.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlatformSettingUpdateManyArgs>(args: SelectSubset<T, PlatformSettingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformSettings and returns the data updated in the database.
+     * @param {PlatformSettingUpdateManyAndReturnArgs} args - Arguments to update many PlatformSettings.
+     * @example
+     * // Update many PlatformSettings
+     * const platformSetting = await prisma.platformSetting.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PlatformSettings and only return the `id`
+     * const platformSettingWithIdOnly = await prisma.platformSetting.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PlatformSettingUpdateManyAndReturnArgs>(args: SelectSubset<T, PlatformSettingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PlatformSetting.
+     * @param {PlatformSettingUpsertArgs} args - Arguments to update or create a PlatformSetting.
+     * @example
+     * // Update or create a PlatformSetting
+     * const platformSetting = await prisma.platformSetting.upsert({
+     *   create: {
+     *     // ... data to create a PlatformSetting
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlatformSetting we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlatformSettingUpsertArgs>(args: SelectSubset<T, PlatformSettingUpsertArgs<ExtArgs>>): Prisma__PlatformSettingClient<$Result.GetResult<Prisma.$PlatformSettingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PlatformSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformSettingCountArgs} args - Arguments to filter PlatformSettings to count.
+     * @example
+     * // Count the number of PlatformSettings
+     * const count = await prisma.platformSetting.count({
+     *   where: {
+     *     // ... the filter for the PlatformSettings we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlatformSettingCountArgs>(
+      args?: Subset<T, PlatformSettingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlatformSettingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlatformSetting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformSettingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlatformSettingAggregateArgs>(args: Subset<T, PlatformSettingAggregateArgs>): Prisma.PrismaPromise<GetPlatformSettingAggregateType<T>>
+
+    /**
+     * Group by PlatformSetting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformSettingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlatformSettingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlatformSettingGroupByArgs['orderBy'] }
+        : { orderBy?: PlatformSettingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlatformSettingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlatformSettingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlatformSetting model
+   */
+  readonly fields: PlatformSettingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlatformSetting.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlatformSettingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlatformSetting model
+   */
+  interface PlatformSettingFieldRefs {
+    readonly id: FieldRef<"PlatformSetting", 'String'>
+    readonly privacyPolicy: FieldRef<"PlatformSetting", 'String'>
+    readonly termsOfService: FieldRef<"PlatformSetting", 'String'>
+    readonly updatedAt: FieldRef<"PlatformSetting", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlatformSetting findUnique
+   */
+  export type PlatformSettingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which PlatformSetting to fetch.
+     */
+    where: PlatformSettingWhereUniqueInput
+  }
+
+  /**
+   * PlatformSetting findUniqueOrThrow
+   */
+  export type PlatformSettingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which PlatformSetting to fetch.
+     */
+    where: PlatformSettingWhereUniqueInput
+  }
+
+  /**
+   * PlatformSetting findFirst
+   */
+  export type PlatformSettingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which PlatformSetting to fetch.
+     */
+    where?: PlatformSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformSettings to fetch.
+     */
+    orderBy?: PlatformSettingOrderByWithRelationInput | PlatformSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformSettings.
+     */
+    cursor?: PlatformSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformSettings.
+     */
+    distinct?: PlatformSettingScalarFieldEnum | PlatformSettingScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformSetting findFirstOrThrow
+   */
+  export type PlatformSettingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which PlatformSetting to fetch.
+     */
+    where?: PlatformSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformSettings to fetch.
+     */
+    orderBy?: PlatformSettingOrderByWithRelationInput | PlatformSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformSettings.
+     */
+    cursor?: PlatformSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformSettings.
+     */
+    distinct?: PlatformSettingScalarFieldEnum | PlatformSettingScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformSetting findMany
+   */
+  export type PlatformSettingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which PlatformSettings to fetch.
+     */
+    where?: PlatformSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformSettings to fetch.
+     */
+    orderBy?: PlatformSettingOrderByWithRelationInput | PlatformSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlatformSettings.
+     */
+    cursor?: PlatformSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformSettings.
+     */
+    distinct?: PlatformSettingScalarFieldEnum | PlatformSettingScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformSetting create
+   */
+  export type PlatformSettingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * The data needed to create a PlatformSetting.
+     */
+    data: XOR<PlatformSettingCreateInput, PlatformSettingUncheckedCreateInput>
+  }
+
+  /**
+   * PlatformSetting createMany
+   */
+  export type PlatformSettingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlatformSettings.
+     */
+    data: PlatformSettingCreateManyInput | PlatformSettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformSetting createManyAndReturn
+   */
+  export type PlatformSettingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * The data used to create many PlatformSettings.
+     */
+    data: PlatformSettingCreateManyInput | PlatformSettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformSetting update
+   */
+  export type PlatformSettingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * The data needed to update a PlatformSetting.
+     */
+    data: XOR<PlatformSettingUpdateInput, PlatformSettingUncheckedUpdateInput>
+    /**
+     * Choose, which PlatformSetting to update.
+     */
+    where: PlatformSettingWhereUniqueInput
+  }
+
+  /**
+   * PlatformSetting updateMany
+   */
+  export type PlatformSettingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlatformSettings.
+     */
+    data: XOR<PlatformSettingUpdateManyMutationInput, PlatformSettingUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformSettings to update
+     */
+    where?: PlatformSettingWhereInput
+    /**
+     * Limit how many PlatformSettings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlatformSetting updateManyAndReturn
+   */
+  export type PlatformSettingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * The data used to update PlatformSettings.
+     */
+    data: XOR<PlatformSettingUpdateManyMutationInput, PlatformSettingUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformSettings to update
+     */
+    where?: PlatformSettingWhereInput
+    /**
+     * Limit how many PlatformSettings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlatformSetting upsert
+   */
+  export type PlatformSettingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * The filter to search for the PlatformSetting to update in case it exists.
+     */
+    where: PlatformSettingWhereUniqueInput
+    /**
+     * In case the PlatformSetting found by the `where` argument doesn't exist, create a new PlatformSetting with this data.
+     */
+    create: XOR<PlatformSettingCreateInput, PlatformSettingUncheckedCreateInput>
+    /**
+     * In case the PlatformSetting was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlatformSettingUpdateInput, PlatformSettingUncheckedUpdateInput>
+  }
+
+  /**
+   * PlatformSetting delete
+   */
+  export type PlatformSettingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
+    /**
+     * Filter which PlatformSetting to delete.
+     */
+    where: PlatformSettingWhereUniqueInput
+  }
+
+  /**
+   * PlatformSetting deleteMany
+   */
+  export type PlatformSettingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformSettings to delete
+     */
+    where?: PlatformSettingWhereInput
+    /**
+     * Limit how many PlatformSettings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlatformSetting without action
+   */
+  export type PlatformSettingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformSetting
+     */
+    select?: PlatformSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlatformSetting
+     */
+    omit?: PlatformSettingOmit<ExtArgs> | null
   }
 
 
@@ -21288,6 +22570,7 @@ export namespace Prisma {
     name: string | null
     email: string | null
     passwordHash: string | null
+    pinCodeHash: string | null
     phone: string | null
     addressLine: string | null
     imageUrl: string | null
@@ -21308,6 +22591,7 @@ export namespace Prisma {
     name: string | null
     email: string | null
     passwordHash: string | null
+    pinCodeHash: string | null
     phone: string | null
     addressLine: string | null
     imageUrl: string | null
@@ -21328,6 +22612,7 @@ export namespace Prisma {
     name: number
     email: number
     passwordHash: number
+    pinCodeHash: number
     phone: number
     addressLine: number
     imageUrl: number
@@ -21350,6 +22635,7 @@ export namespace Prisma {
     name?: true
     email?: true
     passwordHash?: true
+    pinCodeHash?: true
     phone?: true
     addressLine?: true
     imageUrl?: true
@@ -21370,6 +22656,7 @@ export namespace Prisma {
     name?: true
     email?: true
     passwordHash?: true
+    pinCodeHash?: true
     phone?: true
     addressLine?: true
     imageUrl?: true
@@ -21390,6 +22677,7 @@ export namespace Prisma {
     name?: true
     email?: true
     passwordHash?: true
+    pinCodeHash?: true
     phone?: true
     addressLine?: true
     imageUrl?: true
@@ -21483,6 +22771,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash: string | null
+    pinCodeHash: string | null
     phone: string | null
     addressLine: string | null
     imageUrl: string | null
@@ -21520,6 +22809,7 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     passwordHash?: boolean
+    pinCodeHash?: boolean
     phone?: boolean
     addressLine?: boolean
     imageUrl?: boolean
@@ -21554,6 +22844,7 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     passwordHash?: boolean
+    pinCodeHash?: boolean
     phone?: boolean
     addressLine?: boolean
     imageUrl?: boolean
@@ -21577,6 +22868,7 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     passwordHash?: boolean
+    pinCodeHash?: boolean
     phone?: boolean
     addressLine?: boolean
     imageUrl?: boolean
@@ -21600,6 +22892,7 @@ export namespace Prisma {
     name?: boolean
     email?: boolean
     passwordHash?: boolean
+    pinCodeHash?: boolean
     phone?: boolean
     addressLine?: boolean
     imageUrl?: boolean
@@ -21613,7 +22906,7 @@ export namespace Prisma {
     deletedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "defaultBranchId" | "name" | "email" | "passwordHash" | "phone" | "addressLine" | "imageUrl" | "status" | "roleId" | "emailVerifiedAt" | "phoneVerifiedAt" | "lastLoginAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "defaultBranchId" | "name" | "email" | "passwordHash" | "pinCodeHash" | "phone" | "addressLine" | "imageUrl" | "status" | "roleId" | "emailVerifiedAt" | "phoneVerifiedAt" | "lastLoginAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tenant?: boolean | User$tenantArgs<ExtArgs>
     defaultBranch?: boolean | User$defaultBranchArgs<ExtArgs>
@@ -21665,6 +22958,7 @@ export namespace Prisma {
       name: string
       email: string
       passwordHash: string | null
+      pinCodeHash: string | null
       phone: string | null
       addressLine: string | null
       imageUrl: string | null
@@ -22118,6 +23412,7 @@ export namespace Prisma {
     readonly name: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
     readonly passwordHash: FieldRef<"User", 'String'>
+    readonly pinCodeHash: FieldRef<"User", 'String'>
     readonly phone: FieldRef<"User", 'String'>
     readonly addressLine: FieldRef<"User", 'String'>
     readonly imageUrl: FieldRef<"User", 'String'>
@@ -83194,7 +84489,7 @@ export namespace Prisma {
 
   export type AuditLogGroupByOutputType = {
     id: string
-    tenantId: string
+    tenantId: string | null
     userId: string | null
     action: string
     entityType: string
@@ -83233,7 +84528,7 @@ export namespace Prisma {
     newValues?: boolean
     ipAddress?: boolean
     createdAt?: boolean
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | AuditLog$tenantArgs<ExtArgs>
     user?: boolean | AuditLog$userArgs<ExtArgs>
   }, ExtArgs["result"]["auditLog"]>
 
@@ -83248,7 +84543,7 @@ export namespace Prisma {
     newValues?: boolean
     ipAddress?: boolean
     createdAt?: boolean
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | AuditLog$tenantArgs<ExtArgs>
     user?: boolean | AuditLog$userArgs<ExtArgs>
   }, ExtArgs["result"]["auditLog"]>
 
@@ -83263,7 +84558,7 @@ export namespace Prisma {
     newValues?: boolean
     ipAddress?: boolean
     createdAt?: boolean
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | AuditLog$tenantArgs<ExtArgs>
     user?: boolean | AuditLog$userArgs<ExtArgs>
   }, ExtArgs["result"]["auditLog"]>
 
@@ -83282,27 +84577,27 @@ export namespace Prisma {
 
   export type AuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "userId" | "action" | "entityType" | "entityId" | "oldValues" | "newValues" | "ipAddress" | "createdAt", ExtArgs["result"]["auditLog"]>
   export type AuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | AuditLog$tenantArgs<ExtArgs>
     user?: boolean | AuditLog$userArgs<ExtArgs>
   }
   export type AuditLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | AuditLog$tenantArgs<ExtArgs>
     user?: boolean | AuditLog$userArgs<ExtArgs>
   }
   export type AuditLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | AuditLog$tenantArgs<ExtArgs>
     user?: boolean | AuditLog$userArgs<ExtArgs>
   }
 
   export type $AuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "AuditLog"
     objects: {
-      tenant: Prisma.$TenantPayload<ExtArgs>
+      tenant: Prisma.$TenantPayload<ExtArgs> | null
       user: Prisma.$UserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      tenantId: string
+      tenantId: string | null
       userId: string | null
       action: string
       entityType: string
@@ -83705,7 +85000,7 @@ export namespace Prisma {
    */
   export interface Prisma__AuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    tenant<T extends TenantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TenantDefaultArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tenant<T extends AuditLog$tenantArgs<ExtArgs> = {}>(args?: Subset<T, AuditLog$tenantArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     user<T extends AuditLog$userArgs<ExtArgs> = {}>(args?: Subset<T, AuditLog$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -84147,6 +85442,25 @@ export namespace Prisma {
   }
 
   /**
+   * AuditLog.tenant
+   */
+  export type AuditLog$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    where?: TenantWhereInput
+  }
+
+  /**
    * AuditLog.user
    */
   export type AuditLog$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -84343,7 +85657,7 @@ export namespace Prisma {
 
   export type NotificationGroupByOutputType = {
     id: string
-    tenantId: string
+    tenantId: string | null
     userId: string | null
     customerId: string | null
     title: string
@@ -84380,7 +85694,7 @@ export namespace Prisma {
     type?: boolean
     isRead?: boolean
     createdAt?: boolean
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | Notification$tenantArgs<ExtArgs>
     user?: boolean | Notification$userArgs<ExtArgs>
     customer?: boolean | Notification$customerArgs<ExtArgs>
   }, ExtArgs["result"]["notification"]>
@@ -84395,7 +85709,7 @@ export namespace Prisma {
     type?: boolean
     isRead?: boolean
     createdAt?: boolean
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | Notification$tenantArgs<ExtArgs>
     user?: boolean | Notification$userArgs<ExtArgs>
     customer?: boolean | Notification$customerArgs<ExtArgs>
   }, ExtArgs["result"]["notification"]>
@@ -84410,7 +85724,7 @@ export namespace Prisma {
     type?: boolean
     isRead?: boolean
     createdAt?: boolean
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | Notification$tenantArgs<ExtArgs>
     user?: boolean | Notification$userArgs<ExtArgs>
     customer?: boolean | Notification$customerArgs<ExtArgs>
   }, ExtArgs["result"]["notification"]>
@@ -84429,17 +85743,17 @@ export namespace Prisma {
 
   export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "userId" | "customerId" | "title" | "message" | "type" | "isRead" | "createdAt", ExtArgs["result"]["notification"]>
   export type NotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | Notification$tenantArgs<ExtArgs>
     user?: boolean | Notification$userArgs<ExtArgs>
     customer?: boolean | Notification$customerArgs<ExtArgs>
   }
   export type NotificationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | Notification$tenantArgs<ExtArgs>
     user?: boolean | Notification$userArgs<ExtArgs>
     customer?: boolean | Notification$customerArgs<ExtArgs>
   }
   export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    tenant?: boolean | Notification$tenantArgs<ExtArgs>
     user?: boolean | Notification$userArgs<ExtArgs>
     customer?: boolean | Notification$customerArgs<ExtArgs>
   }
@@ -84447,13 +85761,13 @@ export namespace Prisma {
   export type $NotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Notification"
     objects: {
-      tenant: Prisma.$TenantPayload<ExtArgs>
+      tenant: Prisma.$TenantPayload<ExtArgs> | null
       user: Prisma.$UserPayload<ExtArgs> | null
       customer: Prisma.$CustomerPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      tenantId: string
+      tenantId: string | null
       userId: string | null
       customerId: string | null
       title: string
@@ -84855,7 +86169,7 @@ export namespace Prisma {
    */
   export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    tenant<T extends TenantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TenantDefaultArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tenant<T extends Notification$tenantArgs<ExtArgs> = {}>(args?: Subset<T, Notification$tenantArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     user<T extends Notification$userArgs<ExtArgs> = {}>(args?: Subset<T, Notification$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     customer<T extends Notification$customerArgs<ExtArgs> = {}>(args?: Subset<T, Notification$customerArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
@@ -85297,6 +86611,25 @@ export namespace Prisma {
   }
 
   /**
+   * Notification.tenant
+   */
+  export type Notification$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Tenant
+     */
+    select?: TenantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Tenant
+     */
+    omit?: TenantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantInclude<ExtArgs> | null
+    where?: TenantWhereInput
+  }
+
+  /**
    * Notification.user
    */
   export type Notification$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -85350,6 +86683,1189 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: NotificationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TenantPayment
+   */
+
+  export type AggregateTenantPayment = {
+    _count: TenantPaymentCountAggregateOutputType | null
+    _avg: TenantPaymentAvgAggregateOutputType | null
+    _sum: TenantPaymentSumAggregateOutputType | null
+    _min: TenantPaymentMinAggregateOutputType | null
+    _max: TenantPaymentMaxAggregateOutputType | null
+  }
+
+  export type TenantPaymentAvgAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type TenantPaymentSumAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type TenantPaymentMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    planId: string | null
+    amount: Decimal | null
+    paymentMethod: string | null
+    transactionId: string | null
+    screenshotUrl: string | null
+    status: string | null
+    adminNote: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TenantPaymentMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    planId: string | null
+    amount: Decimal | null
+    paymentMethod: string | null
+    transactionId: string | null
+    screenshotUrl: string | null
+    status: string | null
+    adminNote: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TenantPaymentCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    planId: number
+    amount: number
+    paymentMethod: number
+    transactionId: number
+    screenshotUrl: number
+    status: number
+    adminNote: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TenantPaymentAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type TenantPaymentSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type TenantPaymentMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    planId?: true
+    amount?: true
+    paymentMethod?: true
+    transactionId?: true
+    screenshotUrl?: true
+    status?: true
+    adminNote?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TenantPaymentMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    planId?: true
+    amount?: true
+    paymentMethod?: true
+    transactionId?: true
+    screenshotUrl?: true
+    status?: true
+    adminNote?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TenantPaymentCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    planId?: true
+    amount?: true
+    paymentMethod?: true
+    transactionId?: true
+    screenshotUrl?: true
+    status?: true
+    adminNote?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TenantPaymentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TenantPayment to aggregate.
+     */
+    where?: TenantPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantPayments to fetch.
+     */
+    orderBy?: TenantPaymentOrderByWithRelationInput | TenantPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TenantPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TenantPayments
+    **/
+    _count?: true | TenantPaymentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TenantPaymentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TenantPaymentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TenantPaymentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TenantPaymentMaxAggregateInputType
+  }
+
+  export type GetTenantPaymentAggregateType<T extends TenantPaymentAggregateArgs> = {
+        [P in keyof T & keyof AggregateTenantPayment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTenantPayment[P]>
+      : GetScalarType<T[P], AggregateTenantPayment[P]>
+  }
+
+
+
+
+  export type TenantPaymentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TenantPaymentWhereInput
+    orderBy?: TenantPaymentOrderByWithAggregationInput | TenantPaymentOrderByWithAggregationInput[]
+    by: TenantPaymentScalarFieldEnum[] | TenantPaymentScalarFieldEnum
+    having?: TenantPaymentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TenantPaymentCountAggregateInputType | true
+    _avg?: TenantPaymentAvgAggregateInputType
+    _sum?: TenantPaymentSumAggregateInputType
+    _min?: TenantPaymentMinAggregateInputType
+    _max?: TenantPaymentMaxAggregateInputType
+  }
+
+  export type TenantPaymentGroupByOutputType = {
+    id: string
+    tenantId: string
+    planId: string
+    amount: Decimal
+    paymentMethod: string
+    transactionId: string
+    screenshotUrl: string | null
+    status: string
+    adminNote: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: TenantPaymentCountAggregateOutputType | null
+    _avg: TenantPaymentAvgAggregateOutputType | null
+    _sum: TenantPaymentSumAggregateOutputType | null
+    _min: TenantPaymentMinAggregateOutputType | null
+    _max: TenantPaymentMaxAggregateOutputType | null
+  }
+
+  type GetTenantPaymentGroupByPayload<T extends TenantPaymentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TenantPaymentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TenantPaymentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TenantPaymentGroupByOutputType[P]>
+            : GetScalarType<T[P], TenantPaymentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TenantPaymentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    planId?: boolean
+    amount?: boolean
+    paymentMethod?: boolean
+    transactionId?: boolean
+    screenshotUrl?: boolean
+    status?: boolean
+    adminNote?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tenantPayment"]>
+
+  export type TenantPaymentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    planId?: boolean
+    amount?: boolean
+    paymentMethod?: boolean
+    transactionId?: boolean
+    screenshotUrl?: boolean
+    status?: boolean
+    adminNote?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tenantPayment"]>
+
+  export type TenantPaymentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    planId?: boolean
+    amount?: boolean
+    paymentMethod?: boolean
+    transactionId?: boolean
+    screenshotUrl?: boolean
+    status?: boolean
+    adminNote?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["tenantPayment"]>
+
+  export type TenantPaymentSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    planId?: boolean
+    amount?: boolean
+    paymentMethod?: boolean
+    transactionId?: boolean
+    screenshotUrl?: boolean
+    status?: boolean
+    adminNote?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TenantPaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenantId" | "planId" | "amount" | "paymentMethod" | "transactionId" | "screenshotUrl" | "status" | "adminNote" | "createdAt" | "updatedAt", ExtArgs["result"]["tenantPayment"]>
+  export type TenantPaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
+  }
+  export type TenantPaymentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
+  }
+  export type TenantPaymentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+    plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
+  }
+
+  export type $TenantPaymentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TenantPayment"
+    objects: {
+      tenant: Prisma.$TenantPayload<ExtArgs>
+      plan: Prisma.$SubscriptionPlanPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      planId: string
+      amount: Prisma.Decimal
+      paymentMethod: string
+      transactionId: string
+      screenshotUrl: string | null
+      status: string
+      adminNote: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["tenantPayment"]>
+    composites: {}
+  }
+
+  type TenantPaymentGetPayload<S extends boolean | null | undefined | TenantPaymentDefaultArgs> = $Result.GetResult<Prisma.$TenantPaymentPayload, S>
+
+  type TenantPaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TenantPaymentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TenantPaymentCountAggregateInputType | true
+    }
+
+  export interface TenantPaymentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TenantPayment'], meta: { name: 'TenantPayment' } }
+    /**
+     * Find zero or one TenantPayment that matches the filter.
+     * @param {TenantPaymentFindUniqueArgs} args - Arguments to find a TenantPayment
+     * @example
+     * // Get one TenantPayment
+     * const tenantPayment = await prisma.tenantPayment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TenantPaymentFindUniqueArgs>(args: SelectSubset<T, TenantPaymentFindUniqueArgs<ExtArgs>>): Prisma__TenantPaymentClient<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TenantPayment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TenantPaymentFindUniqueOrThrowArgs} args - Arguments to find a TenantPayment
+     * @example
+     * // Get one TenantPayment
+     * const tenantPayment = await prisma.tenantPayment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TenantPaymentFindUniqueOrThrowArgs>(args: SelectSubset<T, TenantPaymentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TenantPaymentClient<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TenantPayment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantPaymentFindFirstArgs} args - Arguments to find a TenantPayment
+     * @example
+     * // Get one TenantPayment
+     * const tenantPayment = await prisma.tenantPayment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TenantPaymentFindFirstArgs>(args?: SelectSubset<T, TenantPaymentFindFirstArgs<ExtArgs>>): Prisma__TenantPaymentClient<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TenantPayment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantPaymentFindFirstOrThrowArgs} args - Arguments to find a TenantPayment
+     * @example
+     * // Get one TenantPayment
+     * const tenantPayment = await prisma.tenantPayment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TenantPaymentFindFirstOrThrowArgs>(args?: SelectSubset<T, TenantPaymentFindFirstOrThrowArgs<ExtArgs>>): Prisma__TenantPaymentClient<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TenantPayments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantPaymentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TenantPayments
+     * const tenantPayments = await prisma.tenantPayment.findMany()
+     * 
+     * // Get first 10 TenantPayments
+     * const tenantPayments = await prisma.tenantPayment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tenantPaymentWithIdOnly = await prisma.tenantPayment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TenantPaymentFindManyArgs>(args?: SelectSubset<T, TenantPaymentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TenantPayment.
+     * @param {TenantPaymentCreateArgs} args - Arguments to create a TenantPayment.
+     * @example
+     * // Create one TenantPayment
+     * const TenantPayment = await prisma.tenantPayment.create({
+     *   data: {
+     *     // ... data to create a TenantPayment
+     *   }
+     * })
+     * 
+     */
+    create<T extends TenantPaymentCreateArgs>(args: SelectSubset<T, TenantPaymentCreateArgs<ExtArgs>>): Prisma__TenantPaymentClient<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TenantPayments.
+     * @param {TenantPaymentCreateManyArgs} args - Arguments to create many TenantPayments.
+     * @example
+     * // Create many TenantPayments
+     * const tenantPayment = await prisma.tenantPayment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TenantPaymentCreateManyArgs>(args?: SelectSubset<T, TenantPaymentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TenantPayments and returns the data saved in the database.
+     * @param {TenantPaymentCreateManyAndReturnArgs} args - Arguments to create many TenantPayments.
+     * @example
+     * // Create many TenantPayments
+     * const tenantPayment = await prisma.tenantPayment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TenantPayments and only return the `id`
+     * const tenantPaymentWithIdOnly = await prisma.tenantPayment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TenantPaymentCreateManyAndReturnArgs>(args?: SelectSubset<T, TenantPaymentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TenantPayment.
+     * @param {TenantPaymentDeleteArgs} args - Arguments to delete one TenantPayment.
+     * @example
+     * // Delete one TenantPayment
+     * const TenantPayment = await prisma.tenantPayment.delete({
+     *   where: {
+     *     // ... filter to delete one TenantPayment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TenantPaymentDeleteArgs>(args: SelectSubset<T, TenantPaymentDeleteArgs<ExtArgs>>): Prisma__TenantPaymentClient<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TenantPayment.
+     * @param {TenantPaymentUpdateArgs} args - Arguments to update one TenantPayment.
+     * @example
+     * // Update one TenantPayment
+     * const tenantPayment = await prisma.tenantPayment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TenantPaymentUpdateArgs>(args: SelectSubset<T, TenantPaymentUpdateArgs<ExtArgs>>): Prisma__TenantPaymentClient<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TenantPayments.
+     * @param {TenantPaymentDeleteManyArgs} args - Arguments to filter TenantPayments to delete.
+     * @example
+     * // Delete a few TenantPayments
+     * const { count } = await prisma.tenantPayment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TenantPaymentDeleteManyArgs>(args?: SelectSubset<T, TenantPaymentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TenantPayments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantPaymentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TenantPayments
+     * const tenantPayment = await prisma.tenantPayment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TenantPaymentUpdateManyArgs>(args: SelectSubset<T, TenantPaymentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TenantPayments and returns the data updated in the database.
+     * @param {TenantPaymentUpdateManyAndReturnArgs} args - Arguments to update many TenantPayments.
+     * @example
+     * // Update many TenantPayments
+     * const tenantPayment = await prisma.tenantPayment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TenantPayments and only return the `id`
+     * const tenantPaymentWithIdOnly = await prisma.tenantPayment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TenantPaymentUpdateManyAndReturnArgs>(args: SelectSubset<T, TenantPaymentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TenantPayment.
+     * @param {TenantPaymentUpsertArgs} args - Arguments to update or create a TenantPayment.
+     * @example
+     * // Update or create a TenantPayment
+     * const tenantPayment = await prisma.tenantPayment.upsert({
+     *   create: {
+     *     // ... data to create a TenantPayment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TenantPayment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TenantPaymentUpsertArgs>(args: SelectSubset<T, TenantPaymentUpsertArgs<ExtArgs>>): Prisma__TenantPaymentClient<$Result.GetResult<Prisma.$TenantPaymentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TenantPayments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantPaymentCountArgs} args - Arguments to filter TenantPayments to count.
+     * @example
+     * // Count the number of TenantPayments
+     * const count = await prisma.tenantPayment.count({
+     *   where: {
+     *     // ... the filter for the TenantPayments we want to count
+     *   }
+     * })
+    **/
+    count<T extends TenantPaymentCountArgs>(
+      args?: Subset<T, TenantPaymentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TenantPaymentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TenantPayment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantPaymentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TenantPaymentAggregateArgs>(args: Subset<T, TenantPaymentAggregateArgs>): Prisma.PrismaPromise<GetTenantPaymentAggregateType<T>>
+
+    /**
+     * Group by TenantPayment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TenantPaymentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TenantPaymentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TenantPaymentGroupByArgs['orderBy'] }
+        : { orderBy?: TenantPaymentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TenantPaymentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTenantPaymentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TenantPayment model
+   */
+  readonly fields: TenantPaymentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TenantPayment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TenantPaymentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenant<T extends TenantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TenantDefaultArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    plan<T extends SubscriptionPlanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SubscriptionPlanDefaultArgs<ExtArgs>>): Prisma__SubscriptionPlanClient<$Result.GetResult<Prisma.$SubscriptionPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TenantPayment model
+   */
+  interface TenantPaymentFieldRefs {
+    readonly id: FieldRef<"TenantPayment", 'String'>
+    readonly tenantId: FieldRef<"TenantPayment", 'String'>
+    readonly planId: FieldRef<"TenantPayment", 'String'>
+    readonly amount: FieldRef<"TenantPayment", 'Decimal'>
+    readonly paymentMethod: FieldRef<"TenantPayment", 'String'>
+    readonly transactionId: FieldRef<"TenantPayment", 'String'>
+    readonly screenshotUrl: FieldRef<"TenantPayment", 'String'>
+    readonly status: FieldRef<"TenantPayment", 'String'>
+    readonly adminNote: FieldRef<"TenantPayment", 'String'>
+    readonly createdAt: FieldRef<"TenantPayment", 'DateTime'>
+    readonly updatedAt: FieldRef<"TenantPayment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TenantPayment findUnique
+   */
+  export type TenantPaymentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantPayment to fetch.
+     */
+    where: TenantPaymentWhereUniqueInput
+  }
+
+  /**
+   * TenantPayment findUniqueOrThrow
+   */
+  export type TenantPaymentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantPayment to fetch.
+     */
+    where: TenantPaymentWhereUniqueInput
+  }
+
+  /**
+   * TenantPayment findFirst
+   */
+  export type TenantPaymentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantPayment to fetch.
+     */
+    where?: TenantPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantPayments to fetch.
+     */
+    orderBy?: TenantPaymentOrderByWithRelationInput | TenantPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TenantPayments.
+     */
+    cursor?: TenantPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TenantPayments.
+     */
+    distinct?: TenantPaymentScalarFieldEnum | TenantPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * TenantPayment findFirstOrThrow
+   */
+  export type TenantPaymentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantPayment to fetch.
+     */
+    where?: TenantPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantPayments to fetch.
+     */
+    orderBy?: TenantPaymentOrderByWithRelationInput | TenantPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TenantPayments.
+     */
+    cursor?: TenantPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TenantPayments.
+     */
+    distinct?: TenantPaymentScalarFieldEnum | TenantPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * TenantPayment findMany
+   */
+  export type TenantPaymentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which TenantPayments to fetch.
+     */
+    where?: TenantPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TenantPayments to fetch.
+     */
+    orderBy?: TenantPaymentOrderByWithRelationInput | TenantPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TenantPayments.
+     */
+    cursor?: TenantPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TenantPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TenantPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TenantPayments.
+     */
+    distinct?: TenantPaymentScalarFieldEnum | TenantPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * TenantPayment create
+   */
+  export type TenantPaymentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TenantPayment.
+     */
+    data: XOR<TenantPaymentCreateInput, TenantPaymentUncheckedCreateInput>
+  }
+
+  /**
+   * TenantPayment createMany
+   */
+  export type TenantPaymentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TenantPayments.
+     */
+    data: TenantPaymentCreateManyInput | TenantPaymentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TenantPayment createManyAndReturn
+   */
+  export type TenantPaymentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * The data used to create many TenantPayments.
+     */
+    data: TenantPaymentCreateManyInput | TenantPaymentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TenantPayment update
+   */
+  export type TenantPaymentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TenantPayment.
+     */
+    data: XOR<TenantPaymentUpdateInput, TenantPaymentUncheckedUpdateInput>
+    /**
+     * Choose, which TenantPayment to update.
+     */
+    where: TenantPaymentWhereUniqueInput
+  }
+
+  /**
+   * TenantPayment updateMany
+   */
+  export type TenantPaymentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TenantPayments.
+     */
+    data: XOR<TenantPaymentUpdateManyMutationInput, TenantPaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which TenantPayments to update
+     */
+    where?: TenantPaymentWhereInput
+    /**
+     * Limit how many TenantPayments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TenantPayment updateManyAndReturn
+   */
+  export type TenantPaymentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * The data used to update TenantPayments.
+     */
+    data: XOR<TenantPaymentUpdateManyMutationInput, TenantPaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which TenantPayments to update
+     */
+    where?: TenantPaymentWhereInput
+    /**
+     * Limit how many TenantPayments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TenantPayment upsert
+   */
+  export type TenantPaymentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TenantPayment to update in case it exists.
+     */
+    where: TenantPaymentWhereUniqueInput
+    /**
+     * In case the TenantPayment found by the `where` argument doesn't exist, create a new TenantPayment with this data.
+     */
+    create: XOR<TenantPaymentCreateInput, TenantPaymentUncheckedCreateInput>
+    /**
+     * In case the TenantPayment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TenantPaymentUpdateInput, TenantPaymentUncheckedUpdateInput>
+  }
+
+  /**
+   * TenantPayment delete
+   */
+  export type TenantPaymentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
+    /**
+     * Filter which TenantPayment to delete.
+     */
+    where: TenantPaymentWhereUniqueInput
+  }
+
+  /**
+   * TenantPayment deleteMany
+   */
+  export type TenantPaymentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TenantPayments to delete
+     */
+    where?: TenantPaymentWhereInput
+    /**
+     * Limit how many TenantPayments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TenantPayment without action
+   */
+  export type TenantPaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TenantPayment
+     */
+    select?: TenantPaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TenantPayment
+     */
+    omit?: TenantPaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TenantPaymentInclude<ExtArgs> | null
   }
 
 
@@ -98968,6 +101484,8 @@ export namespace Prisma {
     maxUsers: 'maxUsers',
     maxProducts: 'maxProducts',
     billingCycle: 'billingCycle',
+    allowImages: 'allowImages',
+    allowEmailReceipts: 'allowEmailReceipts',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -99011,6 +101529,7 @@ export namespace Prisma {
     status: 'status',
     planId: 'planId',
     trialEndsAt: 'trialEndsAt',
+    planExpiresAt: 'planExpiresAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     deletedAt: 'deletedAt'
@@ -99030,6 +101549,16 @@ export namespace Prisma {
   };
 
   export type TenantSettingScalarFieldEnum = (typeof TenantSettingScalarFieldEnum)[keyof typeof TenantSettingScalarFieldEnum]
+
+
+  export const PlatformSettingScalarFieldEnum: {
+    id: 'id',
+    privacyPolicy: 'privacyPolicy',
+    termsOfService: 'termsOfService',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PlatformSettingScalarFieldEnum = (typeof PlatformSettingScalarFieldEnum)[keyof typeof PlatformSettingScalarFieldEnum]
 
 
   export const BranchScalarFieldEnum: {
@@ -99090,6 +101619,7 @@ export namespace Prisma {
     name: 'name',
     email: 'email',
     passwordHash: 'passwordHash',
+    pinCodeHash: 'pinCodeHash',
     phone: 'phone',
     addressLine: 'addressLine',
     imageUrl: 'imageUrl',
@@ -99856,6 +102386,23 @@ export namespace Prisma {
   export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
+  export const TenantPaymentScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    planId: 'planId',
+    amount: 'amount',
+    paymentMethod: 'paymentMethod',
+    transactionId: 'transactionId',
+    screenshotUrl: 'screenshotUrl',
+    status: 'status',
+    adminNote: 'adminNote',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TenantPaymentScalarFieldEnum = (typeof TenantPaymentScalarFieldEnum)[keyof typeof TenantPaymentScalarFieldEnum]
+
+
   export const CustomerAddressScalarFieldEnum: {
     id: 'id',
     customerId: 'customerId',
@@ -100090,6 +102637,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -100100,13 +102654,6 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -100138,9 +102685,12 @@ export namespace Prisma {
     maxUsers?: IntFilter<"SubscriptionPlan"> | number
     maxProducts?: IntFilter<"SubscriptionPlan"> | number
     billingCycle?: StringFilter<"SubscriptionPlan"> | string
+    allowImages?: BoolFilter<"SubscriptionPlan"> | boolean
+    allowEmailReceipts?: BoolFilter<"SubscriptionPlan"> | boolean
     createdAt?: DateTimeFilter<"SubscriptionPlan"> | Date | string
     updatedAt?: DateTimeFilter<"SubscriptionPlan"> | Date | string
     tenants?: TenantListRelationFilter
+    payments?: TenantPaymentListRelationFilter
   }
 
   export type SubscriptionPlanOrderByWithRelationInput = {
@@ -100151,9 +102701,12 @@ export namespace Prisma {
     maxUsers?: SortOrder
     maxProducts?: SortOrder
     billingCycle?: SortOrder
+    allowImages?: SortOrder
+    allowEmailReceipts?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     tenants?: TenantOrderByRelationAggregateInput
+    payments?: TenantPaymentOrderByRelationAggregateInput
   }
 
   export type SubscriptionPlanWhereUniqueInput = Prisma.AtLeast<{
@@ -100167,9 +102720,12 @@ export namespace Prisma {
     maxUsers?: IntFilter<"SubscriptionPlan"> | number
     maxProducts?: IntFilter<"SubscriptionPlan"> | number
     billingCycle?: StringFilter<"SubscriptionPlan"> | string
+    allowImages?: BoolFilter<"SubscriptionPlan"> | boolean
+    allowEmailReceipts?: BoolFilter<"SubscriptionPlan"> | boolean
     createdAt?: DateTimeFilter<"SubscriptionPlan"> | Date | string
     updatedAt?: DateTimeFilter<"SubscriptionPlan"> | Date | string
     tenants?: TenantListRelationFilter
+    payments?: TenantPaymentListRelationFilter
   }, "id">
 
   export type SubscriptionPlanOrderByWithAggregationInput = {
@@ -100180,6 +102736,8 @@ export namespace Prisma {
     maxUsers?: SortOrder
     maxProducts?: SortOrder
     billingCycle?: SortOrder
+    allowImages?: SortOrder
+    allowEmailReceipts?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: SubscriptionPlanCountOrderByAggregateInput
@@ -100200,6 +102758,8 @@ export namespace Prisma {
     maxUsers?: IntWithAggregatesFilter<"SubscriptionPlan"> | number
     maxProducts?: IntWithAggregatesFilter<"SubscriptionPlan"> | number
     billingCycle?: StringWithAggregatesFilter<"SubscriptionPlan"> | string
+    allowImages?: BoolWithAggregatesFilter<"SubscriptionPlan"> | boolean
+    allowEmailReceipts?: BoolWithAggregatesFilter<"SubscriptionPlan"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"SubscriptionPlan"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"SubscriptionPlan"> | Date | string
   }
@@ -100344,11 +102904,13 @@ export namespace Prisma {
     status?: StringFilter<"Tenant"> | string
     planId?: StringFilter<"Tenant"> | string
     trialEndsAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
+    planExpiresAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
     createdAt?: DateTimeFilter<"Tenant"> | Date | string
     updatedAt?: DateTimeFilter<"Tenant"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
     plan?: XOR<SubscriptionPlanScalarRelationFilter, SubscriptionPlanWhereInput>
     settings?: XOR<TenantSettingNullableScalarRelationFilter, TenantSettingWhereInput> | null
+    payments?: TenantPaymentListRelationFilter
     addOns?: TenantAddOnListRelationFilter
     branches?: BranchListRelationFilter
     roles?: RoleListRelationFilter
@@ -100401,11 +102963,13 @@ export namespace Prisma {
     status?: SortOrder
     planId?: SortOrder
     trialEndsAt?: SortOrderInput | SortOrder
+    planExpiresAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
     plan?: SubscriptionPlanOrderByWithRelationInput
     settings?: TenantSettingOrderByWithRelationInput
+    payments?: TenantPaymentOrderByRelationAggregateInput
     addOns?: TenantAddOnOrderByRelationAggregateInput
     branches?: BranchOrderByRelationAggregateInput
     roles?: RoleOrderByRelationAggregateInput
@@ -100461,11 +103025,13 @@ export namespace Prisma {
     status?: StringFilter<"Tenant"> | string
     planId?: StringFilter<"Tenant"> | string
     trialEndsAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
+    planExpiresAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
     createdAt?: DateTimeFilter<"Tenant"> | Date | string
     updatedAt?: DateTimeFilter<"Tenant"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
     plan?: XOR<SubscriptionPlanScalarRelationFilter, SubscriptionPlanWhereInput>
     settings?: XOR<TenantSettingNullableScalarRelationFilter, TenantSettingWhereInput> | null
+    payments?: TenantPaymentListRelationFilter
     addOns?: TenantAddOnListRelationFilter
     branches?: BranchListRelationFilter
     roles?: RoleListRelationFilter
@@ -100518,6 +103084,7 @@ export namespace Prisma {
     status?: SortOrder
     planId?: SortOrder
     trialEndsAt?: SortOrderInput | SortOrder
+    planExpiresAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -100541,6 +103108,7 @@ export namespace Prisma {
     status?: StringWithAggregatesFilter<"Tenant"> | string
     planId?: StringWithAggregatesFilter<"Tenant"> | string
     trialEndsAt?: DateTimeNullableWithAggregatesFilter<"Tenant"> | Date | string | null
+    planExpiresAt?: DateTimeNullableWithAggregatesFilter<"Tenant"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Tenant"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Tenant"> | Date | string
     deletedAt?: DateTimeNullableWithAggregatesFilter<"Tenant"> | Date | string | null
@@ -100609,6 +103177,53 @@ export namespace Prisma {
     returnPolicy?: StringNullableWithAggregatesFilter<"TenantSetting"> | string | null
     socialLinksJson?: StringNullableWithAggregatesFilter<"TenantSetting"> | string | null
     updatedAt?: DateTimeWithAggregatesFilter<"TenantSetting"> | Date | string
+  }
+
+  export type PlatformSettingWhereInput = {
+    AND?: PlatformSettingWhereInput | PlatformSettingWhereInput[]
+    OR?: PlatformSettingWhereInput[]
+    NOT?: PlatformSettingWhereInput | PlatformSettingWhereInput[]
+    id?: StringFilter<"PlatformSetting"> | string
+    privacyPolicy?: StringNullableFilter<"PlatformSetting"> | string | null
+    termsOfService?: StringNullableFilter<"PlatformSetting"> | string | null
+    updatedAt?: DateTimeFilter<"PlatformSetting"> | Date | string
+  }
+
+  export type PlatformSettingOrderByWithRelationInput = {
+    id?: SortOrder
+    privacyPolicy?: SortOrderInput | SortOrder
+    termsOfService?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformSettingWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PlatformSettingWhereInput | PlatformSettingWhereInput[]
+    OR?: PlatformSettingWhereInput[]
+    NOT?: PlatformSettingWhereInput | PlatformSettingWhereInput[]
+    privacyPolicy?: StringNullableFilter<"PlatformSetting"> | string | null
+    termsOfService?: StringNullableFilter<"PlatformSetting"> | string | null
+    updatedAt?: DateTimeFilter<"PlatformSetting"> | Date | string
+  }, "id">
+
+  export type PlatformSettingOrderByWithAggregationInput = {
+    id?: SortOrder
+    privacyPolicy?: SortOrderInput | SortOrder
+    termsOfService?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: PlatformSettingCountOrderByAggregateInput
+    _max?: PlatformSettingMaxOrderByAggregateInput
+    _min?: PlatformSettingMinOrderByAggregateInput
+  }
+
+  export type PlatformSettingScalarWhereWithAggregatesInput = {
+    AND?: PlatformSettingScalarWhereWithAggregatesInput | PlatformSettingScalarWhereWithAggregatesInput[]
+    OR?: PlatformSettingScalarWhereWithAggregatesInput[]
+    NOT?: PlatformSettingScalarWhereWithAggregatesInput | PlatformSettingScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlatformSetting"> | string
+    privacyPolicy?: StringNullableWithAggregatesFilter<"PlatformSetting"> | string | null
+    termsOfService?: StringNullableWithAggregatesFilter<"PlatformSetting"> | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"PlatformSetting"> | Date | string
   }
 
   export type BranchWhereInput = {
@@ -100936,6 +103551,7 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     email?: StringFilter<"User"> | string
     passwordHash?: StringNullableFilter<"User"> | string | null
+    pinCodeHash?: StringNullableFilter<"User"> | string | null
     phone?: StringNullableFilter<"User"> | string | null
     addressLine?: StringNullableFilter<"User"> | string | null
     imageUrl?: StringNullableFilter<"User"> | string | null
@@ -100969,6 +103585,7 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     passwordHash?: SortOrderInput | SortOrder
+    pinCodeHash?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     addressLine?: SortOrderInput | SortOrder
     imageUrl?: SortOrderInput | SortOrder
@@ -101005,6 +103622,7 @@ export namespace Prisma {
     defaultBranchId?: StringNullableFilter<"User"> | string | null
     name?: StringFilter<"User"> | string
     passwordHash?: StringNullableFilter<"User"> | string | null
+    pinCodeHash?: StringNullableFilter<"User"> | string | null
     phone?: StringNullableFilter<"User"> | string | null
     addressLine?: StringNullableFilter<"User"> | string | null
     imageUrl?: StringNullableFilter<"User"> | string | null
@@ -101038,6 +103656,7 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     passwordHash?: SortOrderInput | SortOrder
+    pinCodeHash?: SortOrderInput | SortOrder
     phone?: SortOrderInput | SortOrder
     addressLine?: SortOrderInput | SortOrder
     imageUrl?: SortOrderInput | SortOrder
@@ -101064,6 +103683,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"User"> | string
     email?: StringWithAggregatesFilter<"User"> | string
     passwordHash?: StringNullableWithAggregatesFilter<"User"> | string | null
+    pinCodeHash?: StringNullableWithAggregatesFilter<"User"> | string | null
     phone?: StringNullableWithAggregatesFilter<"User"> | string | null
     addressLine?: StringNullableWithAggregatesFilter<"User"> | string | null
     imageUrl?: StringNullableWithAggregatesFilter<"User"> | string | null
@@ -105108,7 +107728,7 @@ export namespace Prisma {
     OR?: AuditLogWhereInput[]
     NOT?: AuditLogWhereInput | AuditLogWhereInput[]
     id?: StringFilter<"AuditLog"> | string
-    tenantId?: StringFilter<"AuditLog"> | string
+    tenantId?: StringNullableFilter<"AuditLog"> | string | null
     userId?: StringNullableFilter<"AuditLog"> | string | null
     action?: StringFilter<"AuditLog"> | string
     entityType?: StringFilter<"AuditLog"> | string
@@ -105117,13 +107737,13 @@ export namespace Prisma {
     newValues?: StringNullableFilter<"AuditLog"> | string | null
     ipAddress?: StringNullableFilter<"AuditLog"> | string | null
     createdAt?: DateTimeFilter<"AuditLog"> | Date | string
-    tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
+    tenant?: XOR<TenantNullableScalarRelationFilter, TenantWhereInput> | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }
 
   export type AuditLogOrderByWithRelationInput = {
     id?: SortOrder
-    tenantId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     userId?: SortOrderInput | SortOrder
     action?: SortOrder
     entityType?: SortOrder
@@ -105141,7 +107761,7 @@ export namespace Prisma {
     AND?: AuditLogWhereInput | AuditLogWhereInput[]
     OR?: AuditLogWhereInput[]
     NOT?: AuditLogWhereInput | AuditLogWhereInput[]
-    tenantId?: StringFilter<"AuditLog"> | string
+    tenantId?: StringNullableFilter<"AuditLog"> | string | null
     userId?: StringNullableFilter<"AuditLog"> | string | null
     action?: StringFilter<"AuditLog"> | string
     entityType?: StringFilter<"AuditLog"> | string
@@ -105150,13 +107770,13 @@ export namespace Prisma {
     newValues?: StringNullableFilter<"AuditLog"> | string | null
     ipAddress?: StringNullableFilter<"AuditLog"> | string | null
     createdAt?: DateTimeFilter<"AuditLog"> | Date | string
-    tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
+    tenant?: XOR<TenantNullableScalarRelationFilter, TenantWhereInput> | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }, "id">
 
   export type AuditLogOrderByWithAggregationInput = {
     id?: SortOrder
-    tenantId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     userId?: SortOrderInput | SortOrder
     action?: SortOrder
     entityType?: SortOrder
@@ -105175,7 +107795,7 @@ export namespace Prisma {
     OR?: AuditLogScalarWhereWithAggregatesInput[]
     NOT?: AuditLogScalarWhereWithAggregatesInput | AuditLogScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"AuditLog"> | string
-    tenantId?: StringWithAggregatesFilter<"AuditLog"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
     userId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
     action?: StringWithAggregatesFilter<"AuditLog"> | string
     entityType?: StringWithAggregatesFilter<"AuditLog"> | string
@@ -105191,7 +107811,7 @@ export namespace Prisma {
     OR?: NotificationWhereInput[]
     NOT?: NotificationWhereInput | NotificationWhereInput[]
     id?: StringFilter<"Notification"> | string
-    tenantId?: StringFilter<"Notification"> | string
+    tenantId?: StringNullableFilter<"Notification"> | string | null
     userId?: StringNullableFilter<"Notification"> | string | null
     customerId?: StringNullableFilter<"Notification"> | string | null
     title?: StringFilter<"Notification"> | string
@@ -105199,14 +107819,14 @@ export namespace Prisma {
     type?: StringFilter<"Notification"> | string
     isRead?: BoolFilter<"Notification"> | boolean
     createdAt?: DateTimeFilter<"Notification"> | Date | string
-    tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
+    tenant?: XOR<TenantNullableScalarRelationFilter, TenantWhereInput> | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     customer?: XOR<CustomerNullableScalarRelationFilter, CustomerWhereInput> | null
   }
 
   export type NotificationOrderByWithRelationInput = {
     id?: SortOrder
-    tenantId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     userId?: SortOrderInput | SortOrder
     customerId?: SortOrderInput | SortOrder
     title?: SortOrder
@@ -105224,7 +107844,7 @@ export namespace Prisma {
     AND?: NotificationWhereInput | NotificationWhereInput[]
     OR?: NotificationWhereInput[]
     NOT?: NotificationWhereInput | NotificationWhereInput[]
-    tenantId?: StringFilter<"Notification"> | string
+    tenantId?: StringNullableFilter<"Notification"> | string | null
     userId?: StringNullableFilter<"Notification"> | string | null
     customerId?: StringNullableFilter<"Notification"> | string | null
     title?: StringFilter<"Notification"> | string
@@ -105232,14 +107852,14 @@ export namespace Prisma {
     type?: StringFilter<"Notification"> | string
     isRead?: BoolFilter<"Notification"> | boolean
     createdAt?: DateTimeFilter<"Notification"> | Date | string
-    tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
+    tenant?: XOR<TenantNullableScalarRelationFilter, TenantWhereInput> | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     customer?: XOR<CustomerNullableScalarRelationFilter, CustomerWhereInput> | null
   }, "id">
 
   export type NotificationOrderByWithAggregationInput = {
     id?: SortOrder
-    tenantId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
     userId?: SortOrderInput | SortOrder
     customerId?: SortOrderInput | SortOrder
     title?: SortOrder
@@ -105257,7 +107877,7 @@ export namespace Prisma {
     OR?: NotificationScalarWhereWithAggregatesInput[]
     NOT?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Notification"> | string
-    tenantId?: StringWithAggregatesFilter<"Notification"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"Notification"> | string | null
     userId?: StringNullableWithAggregatesFilter<"Notification"> | string | null
     customerId?: StringNullableWithAggregatesFilter<"Notification"> | string | null
     title?: StringWithAggregatesFilter<"Notification"> | string
@@ -105265,6 +107885,96 @@ export namespace Prisma {
     type?: StringWithAggregatesFilter<"Notification"> | string
     isRead?: BoolWithAggregatesFilter<"Notification"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
+  }
+
+  export type TenantPaymentWhereInput = {
+    AND?: TenantPaymentWhereInput | TenantPaymentWhereInput[]
+    OR?: TenantPaymentWhereInput[]
+    NOT?: TenantPaymentWhereInput | TenantPaymentWhereInput[]
+    id?: StringFilter<"TenantPayment"> | string
+    tenantId?: StringFilter<"TenantPayment"> | string
+    planId?: StringFilter<"TenantPayment"> | string
+    amount?: DecimalFilter<"TenantPayment"> | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFilter<"TenantPayment"> | string
+    transactionId?: StringFilter<"TenantPayment"> | string
+    screenshotUrl?: StringNullableFilter<"TenantPayment"> | string | null
+    status?: StringFilter<"TenantPayment"> | string
+    adminNote?: StringNullableFilter<"TenantPayment"> | string | null
+    createdAt?: DateTimeFilter<"TenantPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"TenantPayment"> | Date | string
+    tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
+    plan?: XOR<SubscriptionPlanScalarRelationFilter, SubscriptionPlanWhereInput>
+  }
+
+  export type TenantPaymentOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    planId?: SortOrder
+    amount?: SortOrder
+    paymentMethod?: SortOrder
+    transactionId?: SortOrder
+    screenshotUrl?: SortOrderInput | SortOrder
+    status?: SortOrder
+    adminNote?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    tenant?: TenantOrderByWithRelationInput
+    plan?: SubscriptionPlanOrderByWithRelationInput
+  }
+
+  export type TenantPaymentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TenantPaymentWhereInput | TenantPaymentWhereInput[]
+    OR?: TenantPaymentWhereInput[]
+    NOT?: TenantPaymentWhereInput | TenantPaymentWhereInput[]
+    tenantId?: StringFilter<"TenantPayment"> | string
+    planId?: StringFilter<"TenantPayment"> | string
+    amount?: DecimalFilter<"TenantPayment"> | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFilter<"TenantPayment"> | string
+    transactionId?: StringFilter<"TenantPayment"> | string
+    screenshotUrl?: StringNullableFilter<"TenantPayment"> | string | null
+    status?: StringFilter<"TenantPayment"> | string
+    adminNote?: StringNullableFilter<"TenantPayment"> | string | null
+    createdAt?: DateTimeFilter<"TenantPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"TenantPayment"> | Date | string
+    tenant?: XOR<TenantScalarRelationFilter, TenantWhereInput>
+    plan?: XOR<SubscriptionPlanScalarRelationFilter, SubscriptionPlanWhereInput>
+  }, "id">
+
+  export type TenantPaymentOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    planId?: SortOrder
+    amount?: SortOrder
+    paymentMethod?: SortOrder
+    transactionId?: SortOrder
+    screenshotUrl?: SortOrderInput | SortOrder
+    status?: SortOrder
+    adminNote?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TenantPaymentCountOrderByAggregateInput
+    _avg?: TenantPaymentAvgOrderByAggregateInput
+    _max?: TenantPaymentMaxOrderByAggregateInput
+    _min?: TenantPaymentMinOrderByAggregateInput
+    _sum?: TenantPaymentSumOrderByAggregateInput
+  }
+
+  export type TenantPaymentScalarWhereWithAggregatesInput = {
+    AND?: TenantPaymentScalarWhereWithAggregatesInput | TenantPaymentScalarWhereWithAggregatesInput[]
+    OR?: TenantPaymentScalarWhereWithAggregatesInput[]
+    NOT?: TenantPaymentScalarWhereWithAggregatesInput | TenantPaymentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TenantPayment"> | string
+    tenantId?: StringWithAggregatesFilter<"TenantPayment"> | string
+    planId?: StringWithAggregatesFilter<"TenantPayment"> | string
+    amount?: DecimalWithAggregatesFilter<"TenantPayment"> | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringWithAggregatesFilter<"TenantPayment"> | string
+    transactionId?: StringWithAggregatesFilter<"TenantPayment"> | string
+    screenshotUrl?: StringNullableWithAggregatesFilter<"TenantPayment"> | string | null
+    status?: StringWithAggregatesFilter<"TenantPayment"> | string
+    adminNote?: StringNullableWithAggregatesFilter<"TenantPayment"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"TenantPayment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TenantPayment"> | Date | string
   }
 
   export type CustomerAddressWhereInput = {
@@ -106129,9 +108839,12 @@ export namespace Prisma {
     maxUsers?: number
     maxProducts?: number
     billingCycle: string
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     tenants?: TenantCreateNestedManyWithoutPlanInput
+    payments?: TenantPaymentCreateNestedManyWithoutPlanInput
   }
 
   export type SubscriptionPlanUncheckedCreateInput = {
@@ -106142,9 +108855,12 @@ export namespace Prisma {
     maxUsers?: number
     maxProducts?: number
     billingCycle: string
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     tenants?: TenantUncheckedCreateNestedManyWithoutPlanInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutPlanInput
   }
 
   export type SubscriptionPlanUpdateInput = {
@@ -106155,9 +108871,12 @@ export namespace Prisma {
     maxUsers?: IntFieldUpdateOperationsInput | number
     maxProducts?: IntFieldUpdateOperationsInput | number
     billingCycle?: StringFieldUpdateOperationsInput | string
+    allowImages?: BoolFieldUpdateOperationsInput | boolean
+    allowEmailReceipts?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tenants?: TenantUpdateManyWithoutPlanNestedInput
+    payments?: TenantPaymentUpdateManyWithoutPlanNestedInput
   }
 
   export type SubscriptionPlanUncheckedUpdateInput = {
@@ -106168,9 +108887,12 @@ export namespace Prisma {
     maxUsers?: IntFieldUpdateOperationsInput | number
     maxProducts?: IntFieldUpdateOperationsInput | number
     billingCycle?: StringFieldUpdateOperationsInput | string
+    allowImages?: BoolFieldUpdateOperationsInput | boolean
+    allowEmailReceipts?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tenants?: TenantUncheckedUpdateManyWithoutPlanNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutPlanNestedInput
   }
 
   export type SubscriptionPlanCreateManyInput = {
@@ -106181,6 +108903,8 @@ export namespace Prisma {
     maxUsers?: number
     maxProducts?: number
     billingCycle: string
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -106193,6 +108917,8 @@ export namespace Prisma {
     maxUsers?: IntFieldUpdateOperationsInput | number
     maxProducts?: IntFieldUpdateOperationsInput | number
     billingCycle?: StringFieldUpdateOperationsInput | string
+    allowImages?: BoolFieldUpdateOperationsInput | boolean
+    allowEmailReceipts?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -106205,6 +108931,8 @@ export namespace Prisma {
     maxUsers?: IntFieldUpdateOperationsInput | number
     maxProducts?: IntFieldUpdateOperationsInput | number
     billingCycle?: StringFieldUpdateOperationsInput | string
+    allowImages?: BoolFieldUpdateOperationsInput | boolean
+    allowEmailReceipts?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -106348,11 +109076,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -106405,10 +109135,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -106460,11 +109192,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -106517,10 +109251,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -106573,6 +109309,7 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -106589,6 +109326,7 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -106606,6 +109344,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -106677,6 +109416,55 @@ export namespace Prisma {
     termsOfService?: NullableStringFieldUpdateOperationsInput | string | null
     returnPolicy?: NullableStringFieldUpdateOperationsInput | string | null
     socialLinksJson?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformSettingCreateInput = {
+    id?: string
+    privacyPolicy?: string | null
+    termsOfService?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type PlatformSettingUncheckedCreateInput = {
+    id?: string
+    privacyPolicy?: string | null
+    termsOfService?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type PlatformSettingUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    privacyPolicy?: NullableStringFieldUpdateOperationsInput | string | null
+    termsOfService?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformSettingUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    privacyPolicy?: NullableStringFieldUpdateOperationsInput | string | null
+    termsOfService?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformSettingCreateManyInput = {
+    id?: string
+    privacyPolicy?: string | null
+    termsOfService?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type PlatformSettingUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    privacyPolicy?: NullableStringFieldUpdateOperationsInput | string | null
+    termsOfService?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformSettingUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    privacyPolicy?: NullableStringFieldUpdateOperationsInput | string | null
+    termsOfService?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -107034,6 +109822,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -107066,6 +109855,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -107094,6 +109884,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -107126,6 +109917,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -107156,6 +109948,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -107174,6 +109967,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -107193,6 +109987,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -111342,13 +114137,13 @@ export namespace Prisma {
     newValues?: string | null
     ipAddress?: string | null
     createdAt?: Date | string
-    tenant: TenantCreateNestedOneWithoutAuditLogsInput
+    tenant?: TenantCreateNestedOneWithoutAuditLogsInput
     user?: UserCreateNestedOneWithoutAuditLogsInput
   }
 
   export type AuditLogUncheckedCreateInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
     userId?: string | null
     action: string
     entityType: string
@@ -111368,13 +114163,13 @@ export namespace Prisma {
     newValues?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    tenant?: TenantUpdateOneRequiredWithoutAuditLogsNestedInput
+    tenant?: TenantUpdateOneWithoutAuditLogsNestedInput
     user?: UserUpdateOneWithoutAuditLogsNestedInput
   }
 
   export type AuditLogUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     entityType?: StringFieldUpdateOperationsInput | string
@@ -111387,7 +114182,7 @@ export namespace Prisma {
 
   export type AuditLogCreateManyInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
     userId?: string | null
     action: string
     entityType: string
@@ -111411,7 +114206,7 @@ export namespace Prisma {
 
   export type AuditLogUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     entityType?: StringFieldUpdateOperationsInput | string
@@ -111429,14 +114224,14 @@ export namespace Prisma {
     type: string
     isRead?: boolean
     createdAt?: Date | string
-    tenant: TenantCreateNestedOneWithoutNotificationsInput
+    tenant?: TenantCreateNestedOneWithoutNotificationsInput
     user?: UserCreateNestedOneWithoutNotificationsInput
     customer?: CustomerCreateNestedOneWithoutNotificationsInput
   }
 
   export type NotificationUncheckedCreateInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
     userId?: string | null
     customerId?: string | null
     title: string
@@ -111453,14 +114248,14 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     isRead?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    tenant?: TenantUpdateOneRequiredWithoutNotificationsNestedInput
+    tenant?: TenantUpdateOneWithoutNotificationsNestedInput
     user?: UserUpdateOneWithoutNotificationsNestedInput
     customer?: CustomerUpdateOneWithoutNotificationsNestedInput
   }
 
   export type NotificationUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     title?: StringFieldUpdateOperationsInput | string
@@ -111472,7 +114267,7 @@ export namespace Prisma {
 
   export type NotificationCreateManyInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
     userId?: string | null
     customerId?: string | null
     title: string
@@ -111493,7 +114288,7 @@ export namespace Prisma {
 
   export type NotificationUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     title?: StringFieldUpdateOperationsInput | string
@@ -111501,6 +114296,102 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     isRead?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantPaymentCreateInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    paymentMethod: string
+    transactionId: string
+    screenshotUrl?: string | null
+    status?: string
+    adminNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tenant: TenantCreateNestedOneWithoutPaymentsInput
+    plan: SubscriptionPlanCreateNestedOneWithoutPaymentsInput
+  }
+
+  export type TenantPaymentUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    planId: string
+    amount: Decimal | DecimalJsLike | number | string
+    paymentMethod: string
+    transactionId: string
+    screenshotUrl?: string | null
+    status?: string
+    adminNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TenantPaymentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    screenshotUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantUpdateOneRequiredWithoutPaymentsNestedInput
+    plan?: SubscriptionPlanUpdateOneRequiredWithoutPaymentsNestedInput
+  }
+
+  export type TenantPaymentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    planId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    screenshotUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantPaymentCreateManyInput = {
+    id?: string
+    tenantId: string
+    planId: string
+    amount: Decimal | DecimalJsLike | number | string
+    paymentMethod: string
+    transactionId: string
+    screenshotUrl?: string | null
+    status?: string
+    adminNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TenantPaymentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    screenshotUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantPaymentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    planId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    screenshotUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CustomerAddressCreateInput = {
@@ -112419,6 +115310,11 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -112436,7 +115332,17 @@ export namespace Prisma {
     none?: TenantWhereInput
   }
 
+  export type TenantPaymentListRelationFilter = {
+    every?: TenantPaymentWhereInput
+    some?: TenantPaymentWhereInput
+    none?: TenantPaymentWhereInput
+  }
+
   export type TenantOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TenantPaymentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -112448,6 +115354,8 @@ export namespace Prisma {
     maxUsers?: SortOrder
     maxProducts?: SortOrder
     billingCycle?: SortOrder
+    allowImages?: SortOrder
+    allowEmailReceipts?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -112467,6 +115375,8 @@ export namespace Prisma {
     maxUsers?: SortOrder
     maxProducts?: SortOrder
     billingCycle?: SortOrder
+    allowImages?: SortOrder
+    allowEmailReceipts?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -112479,6 +115389,8 @@ export namespace Prisma {
     maxUsers?: SortOrder
     maxProducts?: SortOrder
     billingCycle?: SortOrder
+    allowImages?: SortOrder
+    allowEmailReceipts?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -112538,6 +115450,14 @@ export namespace Prisma {
     _sum?: NestedIntFilter<$PrismaModel>
     _min?: NestedIntFilter<$PrismaModel>
     _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -113073,6 +115993,7 @@ export namespace Prisma {
     status?: SortOrder
     planId?: SortOrder
     trialEndsAt?: SortOrder
+    planExpiresAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -113090,6 +116011,7 @@ export namespace Prisma {
     status?: SortOrder
     planId?: SortOrder
     trialEndsAt?: SortOrder
+    planExpiresAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -113107,6 +116029,7 @@ export namespace Prisma {
     status?: SortOrder
     planId?: SortOrder
     trialEndsAt?: SortOrder
+    planExpiresAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -113160,9 +116083,25 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
+  export type PlatformSettingCountOrderByAggregateInput = {
+    id?: SortOrder
+    privacyPolicy?: SortOrder
+    termsOfService?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformSettingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    privacyPolicy?: SortOrder
+    termsOfService?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformSettingMinOrderByAggregateInput = {
+    id?: SortOrder
+    privacyPolicy?: SortOrder
+    termsOfService?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type UserBranchListRelationFilter = {
@@ -113244,14 +116183,6 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type TenantNullableScalarRelationFilter = {
@@ -113377,6 +116308,7 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     passwordHash?: SortOrder
+    pinCodeHash?: SortOrder
     phone?: SortOrder
     addressLine?: SortOrder
     imageUrl?: SortOrder
@@ -113397,6 +116329,7 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     passwordHash?: SortOrder
+    pinCodeHash?: SortOrder
     phone?: SortOrder
     addressLine?: SortOrder
     imageUrl?: SortOrder
@@ -113417,6 +116350,7 @@ export namespace Prisma {
     name?: SortOrder
     email?: SortOrder
     passwordHash?: SortOrder
+    pinCodeHash?: SortOrder
     phone?: SortOrder
     addressLine?: SortOrder
     imageUrl?: SortOrder
@@ -115994,6 +118928,56 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type TenantPaymentCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    planId?: SortOrder
+    amount?: SortOrder
+    paymentMethod?: SortOrder
+    transactionId?: SortOrder
+    screenshotUrl?: SortOrder
+    status?: SortOrder
+    adminNote?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TenantPaymentAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type TenantPaymentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    planId?: SortOrder
+    amount?: SortOrder
+    paymentMethod?: SortOrder
+    transactionId?: SortOrder
+    screenshotUrl?: SortOrder
+    status?: SortOrder
+    adminNote?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TenantPaymentMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    planId?: SortOrder
+    amount?: SortOrder
+    paymentMethod?: SortOrder
+    transactionId?: SortOrder
+    screenshotUrl?: SortOrder
+    status?: SortOrder
+    adminNote?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TenantPaymentSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
   export type CustomerAddressCountOrderByAggregateInput = {
     id?: SortOrder
     customerId?: SortOrder
@@ -116472,11 +119456,25 @@ export namespace Prisma {
     connect?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
   }
 
+  export type TenantPaymentCreateNestedManyWithoutPlanInput = {
+    create?: XOR<TenantPaymentCreateWithoutPlanInput, TenantPaymentUncheckedCreateWithoutPlanInput> | TenantPaymentCreateWithoutPlanInput[] | TenantPaymentUncheckedCreateWithoutPlanInput[]
+    connectOrCreate?: TenantPaymentCreateOrConnectWithoutPlanInput | TenantPaymentCreateOrConnectWithoutPlanInput[]
+    createMany?: TenantPaymentCreateManyPlanInputEnvelope
+    connect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+  }
+
   export type TenantUncheckedCreateNestedManyWithoutPlanInput = {
     create?: XOR<TenantCreateWithoutPlanInput, TenantUncheckedCreateWithoutPlanInput> | TenantCreateWithoutPlanInput[] | TenantUncheckedCreateWithoutPlanInput[]
     connectOrCreate?: TenantCreateOrConnectWithoutPlanInput | TenantCreateOrConnectWithoutPlanInput[]
     createMany?: TenantCreateManyPlanInputEnvelope
     connect?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
+  }
+
+  export type TenantPaymentUncheckedCreateNestedManyWithoutPlanInput = {
+    create?: XOR<TenantPaymentCreateWithoutPlanInput, TenantPaymentUncheckedCreateWithoutPlanInput> | TenantPaymentCreateWithoutPlanInput[] | TenantPaymentUncheckedCreateWithoutPlanInput[]
+    connectOrCreate?: TenantPaymentCreateOrConnectWithoutPlanInput | TenantPaymentCreateOrConnectWithoutPlanInput[]
+    createMany?: TenantPaymentCreateManyPlanInputEnvelope
+    connect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -116499,6 +119497,10 @@ export namespace Prisma {
     divide?: number
   }
 
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
   }
@@ -116517,6 +119519,20 @@ export namespace Prisma {
     deleteMany?: TenantScalarWhereInput | TenantScalarWhereInput[]
   }
 
+  export type TenantPaymentUpdateManyWithoutPlanNestedInput = {
+    create?: XOR<TenantPaymentCreateWithoutPlanInput, TenantPaymentUncheckedCreateWithoutPlanInput> | TenantPaymentCreateWithoutPlanInput[] | TenantPaymentUncheckedCreateWithoutPlanInput[]
+    connectOrCreate?: TenantPaymentCreateOrConnectWithoutPlanInput | TenantPaymentCreateOrConnectWithoutPlanInput[]
+    upsert?: TenantPaymentUpsertWithWhereUniqueWithoutPlanInput | TenantPaymentUpsertWithWhereUniqueWithoutPlanInput[]
+    createMany?: TenantPaymentCreateManyPlanInputEnvelope
+    set?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    disconnect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    delete?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    connect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    update?: TenantPaymentUpdateWithWhereUniqueWithoutPlanInput | TenantPaymentUpdateWithWhereUniqueWithoutPlanInput[]
+    updateMany?: TenantPaymentUpdateManyWithWhereWithoutPlanInput | TenantPaymentUpdateManyWithWhereWithoutPlanInput[]
+    deleteMany?: TenantPaymentScalarWhereInput | TenantPaymentScalarWhereInput[]
+  }
+
   export type TenantUncheckedUpdateManyWithoutPlanNestedInput = {
     create?: XOR<TenantCreateWithoutPlanInput, TenantUncheckedCreateWithoutPlanInput> | TenantCreateWithoutPlanInput[] | TenantUncheckedCreateWithoutPlanInput[]
     connectOrCreate?: TenantCreateOrConnectWithoutPlanInput | TenantCreateOrConnectWithoutPlanInput[]
@@ -116529,6 +119545,20 @@ export namespace Prisma {
     update?: TenantUpdateWithWhereUniqueWithoutPlanInput | TenantUpdateWithWhereUniqueWithoutPlanInput[]
     updateMany?: TenantUpdateManyWithWhereWithoutPlanInput | TenantUpdateManyWithWhereWithoutPlanInput[]
     deleteMany?: TenantScalarWhereInput | TenantScalarWhereInput[]
+  }
+
+  export type TenantPaymentUncheckedUpdateManyWithoutPlanNestedInput = {
+    create?: XOR<TenantPaymentCreateWithoutPlanInput, TenantPaymentUncheckedCreateWithoutPlanInput> | TenantPaymentCreateWithoutPlanInput[] | TenantPaymentUncheckedCreateWithoutPlanInput[]
+    connectOrCreate?: TenantPaymentCreateOrConnectWithoutPlanInput | TenantPaymentCreateOrConnectWithoutPlanInput[]
+    upsert?: TenantPaymentUpsertWithWhereUniqueWithoutPlanInput | TenantPaymentUpsertWithWhereUniqueWithoutPlanInput[]
+    createMany?: TenantPaymentCreateManyPlanInputEnvelope
+    set?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    disconnect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    delete?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    connect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    update?: TenantPaymentUpdateWithWhereUniqueWithoutPlanInput | TenantPaymentUpdateWithWhereUniqueWithoutPlanInput[]
+    updateMany?: TenantPaymentUpdateManyWithWhereWithoutPlanInput | TenantPaymentUpdateManyWithWhereWithoutPlanInput[]
+    deleteMany?: TenantPaymentScalarWhereInput | TenantPaymentScalarWhereInput[]
   }
 
   export type TenantAddOnCreateNestedManyWithoutAddOnInput = {
@@ -116615,6 +119645,13 @@ export namespace Prisma {
     create?: XOR<TenantSettingCreateWithoutTenantInput, TenantSettingUncheckedCreateWithoutTenantInput>
     connectOrCreate?: TenantSettingCreateOrConnectWithoutTenantInput
     connect?: TenantSettingWhereUniqueInput
+  }
+
+  export type TenantPaymentCreateNestedManyWithoutTenantInput = {
+    create?: XOR<TenantPaymentCreateWithoutTenantInput, TenantPaymentUncheckedCreateWithoutTenantInput> | TenantPaymentCreateWithoutTenantInput[] | TenantPaymentUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TenantPaymentCreateOrConnectWithoutTenantInput | TenantPaymentCreateOrConnectWithoutTenantInput[]
+    createMany?: TenantPaymentCreateManyTenantInputEnvelope
+    connect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
   }
 
   export type TenantAddOnCreateNestedManyWithoutTenantInput = {
@@ -116887,6 +119924,13 @@ export namespace Prisma {
     create?: XOR<TenantSettingCreateWithoutTenantInput, TenantSettingUncheckedCreateWithoutTenantInput>
     connectOrCreate?: TenantSettingCreateOrConnectWithoutTenantInput
     connect?: TenantSettingWhereUniqueInput
+  }
+
+  export type TenantPaymentUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<TenantPaymentCreateWithoutTenantInput, TenantPaymentUncheckedCreateWithoutTenantInput> | TenantPaymentCreateWithoutTenantInput[] | TenantPaymentUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TenantPaymentCreateOrConnectWithoutTenantInput | TenantPaymentCreateOrConnectWithoutTenantInput[]
+    createMany?: TenantPaymentCreateManyTenantInputEnvelope
+    connect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
   }
 
   export type TenantAddOnUncheckedCreateNestedManyWithoutTenantInput = {
@@ -117175,6 +120219,20 @@ export namespace Prisma {
     delete?: TenantSettingWhereInput | boolean
     connect?: TenantSettingWhereUniqueInput
     update?: XOR<XOR<TenantSettingUpdateToOneWithWhereWithoutTenantInput, TenantSettingUpdateWithoutTenantInput>, TenantSettingUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type TenantPaymentUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<TenantPaymentCreateWithoutTenantInput, TenantPaymentUncheckedCreateWithoutTenantInput> | TenantPaymentCreateWithoutTenantInput[] | TenantPaymentUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TenantPaymentCreateOrConnectWithoutTenantInput | TenantPaymentCreateOrConnectWithoutTenantInput[]
+    upsert?: TenantPaymentUpsertWithWhereUniqueWithoutTenantInput | TenantPaymentUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: TenantPaymentCreateManyTenantInputEnvelope
+    set?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    disconnect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    delete?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    connect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    update?: TenantPaymentUpdateWithWhereUniqueWithoutTenantInput | TenantPaymentUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: TenantPaymentUpdateManyWithWhereWithoutTenantInput | TenantPaymentUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: TenantPaymentScalarWhereInput | TenantPaymentScalarWhereInput[]
   }
 
   export type TenantAddOnUpdateManyWithoutTenantNestedInput = {
@@ -117717,6 +120775,20 @@ export namespace Prisma {
     delete?: TenantSettingWhereInput | boolean
     connect?: TenantSettingWhereUniqueInput
     update?: XOR<XOR<TenantSettingUpdateToOneWithWhereWithoutTenantInput, TenantSettingUpdateWithoutTenantInput>, TenantSettingUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<TenantPaymentCreateWithoutTenantInput, TenantPaymentUncheckedCreateWithoutTenantInput> | TenantPaymentCreateWithoutTenantInput[] | TenantPaymentUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: TenantPaymentCreateOrConnectWithoutTenantInput | TenantPaymentCreateOrConnectWithoutTenantInput[]
+    upsert?: TenantPaymentUpsertWithWhereUniqueWithoutTenantInput | TenantPaymentUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: TenantPaymentCreateManyTenantInputEnvelope
+    set?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    disconnect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    delete?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    connect?: TenantPaymentWhereUniqueInput | TenantPaymentWhereUniqueInput[]
+    update?: TenantPaymentUpdateWithWhereUniqueWithoutTenantInput | TenantPaymentUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: TenantPaymentUpdateManyWithWhereWithoutTenantInput | TenantPaymentUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: TenantPaymentScalarWhereInput | TenantPaymentScalarWhereInput[]
   }
 
   export type TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput = {
@@ -118507,10 +121579,6 @@ export namespace Prisma {
     connectOrCreate?: DailySalesSummaryCreateOrConnectWithoutBranchInput | DailySalesSummaryCreateOrConnectWithoutBranchInput[]
     createMany?: DailySalesSummaryCreateManyBranchInputEnvelope
     connect?: DailySalesSummaryWhereUniqueInput | DailySalesSummaryWhereUniqueInput[]
-  }
-
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
   }
 
   export type TenantUpdateOneRequiredWithoutBranchesNestedInput = {
@@ -124023,10 +127091,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
-  export type TenantUpdateOneRequiredWithoutAuditLogsNestedInput = {
+  export type TenantUpdateOneWithoutAuditLogsNestedInput = {
     create?: XOR<TenantCreateWithoutAuditLogsInput, TenantUncheckedCreateWithoutAuditLogsInput>
     connectOrCreate?: TenantCreateOrConnectWithoutAuditLogsInput
     upsert?: TenantUpsertWithoutAuditLogsInput
+    disconnect?: TenantWhereInput | boolean
+    delete?: TenantWhereInput | boolean
     connect?: TenantWhereUniqueInput
     update?: XOR<XOR<TenantUpdateToOneWithWhereWithoutAuditLogsInput, TenantUpdateWithoutAuditLogsInput>, TenantUncheckedUpdateWithoutAuditLogsInput>
   }
@@ -124059,10 +127129,12 @@ export namespace Prisma {
     connect?: CustomerWhereUniqueInput
   }
 
-  export type TenantUpdateOneRequiredWithoutNotificationsNestedInput = {
+  export type TenantUpdateOneWithoutNotificationsNestedInput = {
     create?: XOR<TenantCreateWithoutNotificationsInput, TenantUncheckedCreateWithoutNotificationsInput>
     connectOrCreate?: TenantCreateOrConnectWithoutNotificationsInput
     upsert?: TenantUpsertWithoutNotificationsInput
+    disconnect?: TenantWhereInput | boolean
+    delete?: TenantWhereInput | boolean
     connect?: TenantWhereUniqueInput
     update?: XOR<XOR<TenantUpdateToOneWithWhereWithoutNotificationsInput, TenantUpdateWithoutNotificationsInput>, TenantUncheckedUpdateWithoutNotificationsInput>
   }
@@ -124085,6 +127157,34 @@ export namespace Prisma {
     delete?: CustomerWhereInput | boolean
     connect?: CustomerWhereUniqueInput
     update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutNotificationsInput, CustomerUpdateWithoutNotificationsInput>, CustomerUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type TenantCreateNestedOneWithoutPaymentsInput = {
+    create?: XOR<TenantCreateWithoutPaymentsInput, TenantUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: TenantCreateOrConnectWithoutPaymentsInput
+    connect?: TenantWhereUniqueInput
+  }
+
+  export type SubscriptionPlanCreateNestedOneWithoutPaymentsInput = {
+    create?: XOR<SubscriptionPlanCreateWithoutPaymentsInput, SubscriptionPlanUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: SubscriptionPlanCreateOrConnectWithoutPaymentsInput
+    connect?: SubscriptionPlanWhereUniqueInput
+  }
+
+  export type TenantUpdateOneRequiredWithoutPaymentsNestedInput = {
+    create?: XOR<TenantCreateWithoutPaymentsInput, TenantUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: TenantCreateOrConnectWithoutPaymentsInput
+    upsert?: TenantUpsertWithoutPaymentsInput
+    connect?: TenantWhereUniqueInput
+    update?: XOR<XOR<TenantUpdateToOneWithWhereWithoutPaymentsInput, TenantUpdateWithoutPaymentsInput>, TenantUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type SubscriptionPlanUpdateOneRequiredWithoutPaymentsNestedInput = {
+    create?: XOR<SubscriptionPlanCreateWithoutPaymentsInput, SubscriptionPlanUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: SubscriptionPlanCreateOrConnectWithoutPaymentsInput
+    upsert?: SubscriptionPlanUpsertWithoutPaymentsInput
+    connect?: SubscriptionPlanWhereUniqueInput
+    update?: XOR<XOR<SubscriptionPlanUpdateToOneWithWhereWithoutPaymentsInput, SubscriptionPlanUpdateWithoutPaymentsInput>, SubscriptionPlanUncheckedUpdateWithoutPaymentsInput>
   }
 
   export type CustomerCreateNestedOneWithoutAddressesInput = {
@@ -124563,6 +127663,11 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -124632,6 +127737,14 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -124715,19 +127828,6 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
   export type NestedDecimalNullableFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
@@ -124793,10 +127893,12 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -124848,10 +127950,12 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -124902,6 +128006,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TenantPaymentCreateWithoutPlanInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    paymentMethod: string
+    transactionId: string
+    screenshotUrl?: string | null
+    status?: string
+    adminNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tenant: TenantCreateNestedOneWithoutPaymentsInput
+  }
+
+  export type TenantPaymentUncheckedCreateWithoutPlanInput = {
+    id?: string
+    tenantId: string
+    amount: Decimal | DecimalJsLike | number | string
+    paymentMethod: string
+    transactionId: string
+    screenshotUrl?: string | null
+    status?: string
+    adminNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TenantPaymentCreateOrConnectWithoutPlanInput = {
+    where: TenantPaymentWhereUniqueInput
+    create: XOR<TenantPaymentCreateWithoutPlanInput, TenantPaymentUncheckedCreateWithoutPlanInput>
+  }
+
+  export type TenantPaymentCreateManyPlanInputEnvelope = {
+    data: TenantPaymentCreateManyPlanInput | TenantPaymentCreateManyPlanInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TenantUpsertWithWhereUniqueWithoutPlanInput = {
     where: TenantWhereUniqueInput
     update: XOR<TenantUpdateWithoutPlanInput, TenantUncheckedUpdateWithoutPlanInput>
@@ -124933,9 +128073,43 @@ export namespace Prisma {
     status?: StringFilter<"Tenant"> | string
     planId?: StringFilter<"Tenant"> | string
     trialEndsAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
+    planExpiresAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
     createdAt?: DateTimeFilter<"Tenant"> | Date | string
     updatedAt?: DateTimeFilter<"Tenant"> | Date | string
     deletedAt?: DateTimeNullableFilter<"Tenant"> | Date | string | null
+  }
+
+  export type TenantPaymentUpsertWithWhereUniqueWithoutPlanInput = {
+    where: TenantPaymentWhereUniqueInput
+    update: XOR<TenantPaymentUpdateWithoutPlanInput, TenantPaymentUncheckedUpdateWithoutPlanInput>
+    create: XOR<TenantPaymentCreateWithoutPlanInput, TenantPaymentUncheckedCreateWithoutPlanInput>
+  }
+
+  export type TenantPaymentUpdateWithWhereUniqueWithoutPlanInput = {
+    where: TenantPaymentWhereUniqueInput
+    data: XOR<TenantPaymentUpdateWithoutPlanInput, TenantPaymentUncheckedUpdateWithoutPlanInput>
+  }
+
+  export type TenantPaymentUpdateManyWithWhereWithoutPlanInput = {
+    where: TenantPaymentScalarWhereInput
+    data: XOR<TenantPaymentUpdateManyMutationInput, TenantPaymentUncheckedUpdateManyWithoutPlanInput>
+  }
+
+  export type TenantPaymentScalarWhereInput = {
+    AND?: TenantPaymentScalarWhereInput | TenantPaymentScalarWhereInput[]
+    OR?: TenantPaymentScalarWhereInput[]
+    NOT?: TenantPaymentScalarWhereInput | TenantPaymentScalarWhereInput[]
+    id?: StringFilter<"TenantPayment"> | string
+    tenantId?: StringFilter<"TenantPayment"> | string
+    planId?: StringFilter<"TenantPayment"> | string
+    amount?: DecimalFilter<"TenantPayment"> | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFilter<"TenantPayment"> | string
+    transactionId?: StringFilter<"TenantPayment"> | string
+    screenshotUrl?: StringNullableFilter<"TenantPayment"> | string | null
+    status?: StringFilter<"TenantPayment"> | string
+    adminNote?: StringNullableFilter<"TenantPayment"> | string | null
+    createdAt?: DateTimeFilter<"TenantPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"TenantPayment"> | Date | string
   }
 
   export type TenantAddOnCreateWithoutAddOnInput = {
@@ -125003,11 +128177,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
     users?: UserCreateNestedManyWithoutTenantInput
@@ -125059,10 +128235,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
     users?: UserUncheckedCreateNestedManyWithoutTenantInput
@@ -125152,11 +128330,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
     users?: UserUpdateManyWithoutTenantNestedInput
@@ -125208,10 +128388,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
     users?: UserUncheckedUpdateManyWithoutTenantNestedInput
@@ -125288,8 +128470,11 @@ export namespace Prisma {
     maxUsers?: number
     maxProducts?: number
     billingCycle: string
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    payments?: TenantPaymentCreateNestedManyWithoutPlanInput
   }
 
   export type SubscriptionPlanUncheckedCreateWithoutTenantsInput = {
@@ -125300,8 +128485,11 @@ export namespace Prisma {
     maxUsers?: number
     maxProducts?: number
     billingCycle: string
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutPlanInput
   }
 
   export type SubscriptionPlanCreateOrConnectWithoutTenantsInput = {
@@ -125330,6 +128518,42 @@ export namespace Prisma {
   export type TenantSettingCreateOrConnectWithoutTenantInput = {
     where: TenantSettingWhereUniqueInput
     create: XOR<TenantSettingCreateWithoutTenantInput, TenantSettingUncheckedCreateWithoutTenantInput>
+  }
+
+  export type TenantPaymentCreateWithoutTenantInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    paymentMethod: string
+    transactionId: string
+    screenshotUrl?: string | null
+    status?: string
+    adminNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    plan: SubscriptionPlanCreateNestedOneWithoutPaymentsInput
+  }
+
+  export type TenantPaymentUncheckedCreateWithoutTenantInput = {
+    id?: string
+    planId: string
+    amount: Decimal | DecimalJsLike | number | string
+    paymentMethod: string
+    transactionId: string
+    screenshotUrl?: string | null
+    status?: string
+    adminNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TenantPaymentCreateOrConnectWithoutTenantInput = {
+    where: TenantPaymentWhereUniqueInput
+    create: XOR<TenantPaymentCreateWithoutTenantInput, TenantPaymentUncheckedCreateWithoutTenantInput>
+  }
+
+  export type TenantPaymentCreateManyTenantInputEnvelope = {
+    data: TenantPaymentCreateManyTenantInput | TenantPaymentCreateManyTenantInput[]
+    skipDuplicates?: boolean
   }
 
   export type TenantAddOnCreateWithoutTenantInput = {
@@ -125469,6 +128693,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -125499,6 +128724,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -126771,8 +129997,11 @@ export namespace Prisma {
     maxUsers?: IntFieldUpdateOperationsInput | number
     maxProducts?: IntFieldUpdateOperationsInput | number
     billingCycle?: StringFieldUpdateOperationsInput | string
+    allowImages?: BoolFieldUpdateOperationsInput | boolean
+    allowEmailReceipts?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payments?: TenantPaymentUpdateManyWithoutPlanNestedInput
   }
 
   export type SubscriptionPlanUncheckedUpdateWithoutTenantsInput = {
@@ -126783,8 +130012,11 @@ export namespace Prisma {
     maxUsers?: IntFieldUpdateOperationsInput | number
     maxProducts?: IntFieldUpdateOperationsInput | number
     billingCycle?: StringFieldUpdateOperationsInput | string
+    allowImages?: BoolFieldUpdateOperationsInput | boolean
+    allowEmailReceipts?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payments?: TenantPaymentUncheckedUpdateManyWithoutPlanNestedInput
   }
 
   export type TenantSettingUpsertWithoutTenantInput = {
@@ -126814,6 +130046,22 @@ export namespace Prisma {
     returnPolicy?: NullableStringFieldUpdateOperationsInput | string | null
     socialLinksJson?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantPaymentUpsertWithWhereUniqueWithoutTenantInput = {
+    where: TenantPaymentWhereUniqueInput
+    update: XOR<TenantPaymentUpdateWithoutTenantInput, TenantPaymentUncheckedUpdateWithoutTenantInput>
+    create: XOR<TenantPaymentCreateWithoutTenantInput, TenantPaymentUncheckedCreateWithoutTenantInput>
+  }
+
+  export type TenantPaymentUpdateWithWhereUniqueWithoutTenantInput = {
+    where: TenantPaymentWhereUniqueInput
+    data: XOR<TenantPaymentUpdateWithoutTenantInput, TenantPaymentUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type TenantPaymentUpdateManyWithWhereWithoutTenantInput = {
+    where: TenantPaymentScalarWhereInput
+    data: XOR<TenantPaymentUpdateManyMutationInput, TenantPaymentUncheckedUpdateManyWithoutTenantInput>
   }
 
   export type TenantAddOnUpsertWithWhereUniqueWithoutTenantInput = {
@@ -126922,6 +130170,7 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     email?: StringFilter<"User"> | string
     passwordHash?: StringNullableFilter<"User"> | string | null
+    pinCodeHash?: StringNullableFilter<"User"> | string | null
     phone?: StringNullableFilter<"User"> | string | null
     addressLine?: StringNullableFilter<"User"> | string | null
     imageUrl?: StringNullableFilter<"User"> | string | null
@@ -127727,7 +130976,7 @@ export namespace Prisma {
     OR?: AuditLogScalarWhereInput[]
     NOT?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
     id?: StringFilter<"AuditLog"> | string
-    tenantId?: StringFilter<"AuditLog"> | string
+    tenantId?: StringNullableFilter<"AuditLog"> | string | null
     userId?: StringNullableFilter<"AuditLog"> | string | null
     action?: StringFilter<"AuditLog"> | string
     entityType?: StringFilter<"AuditLog"> | string
@@ -127759,7 +131008,7 @@ export namespace Prisma {
     OR?: NotificationScalarWhereInput[]
     NOT?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
     id?: StringFilter<"Notification"> | string
-    tenantId?: StringFilter<"Notification"> | string
+    tenantId?: StringNullableFilter<"Notification"> | string | null
     userId?: StringNullableFilter<"Notification"> | string | null
     customerId?: StringNullableFilter<"Notification"> | string | null
     title?: StringFilter<"Notification"> | string
@@ -128019,10 +131268,12 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -128075,9 +131326,11 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -128145,10 +131398,12 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -128201,9 +131456,11 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -128255,11 +131512,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
     users?: UserCreateNestedManyWithoutTenantInput
@@ -128311,10 +131570,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
     users?: UserUncheckedCreateNestedManyWithoutTenantInput
@@ -128364,6 +131625,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -128394,6 +131656,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -129053,11 +132316,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
     users?: UserUpdateManyWithoutTenantNestedInput
@@ -129109,10 +132374,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
     users?: UserUncheckedUpdateManyWithoutTenantNestedInput
@@ -129474,11 +132741,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     users?: UserCreateNestedManyWithoutTenantInput
@@ -129530,10 +132799,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     users?: UserUncheckedCreateNestedManyWithoutTenantInput
@@ -129605,6 +132876,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -129636,6 +132908,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -129690,11 +132963,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     users?: UserUpdateManyWithoutTenantNestedInput
@@ -129746,10 +133021,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     users?: UserUncheckedUpdateManyWithoutTenantNestedInput
@@ -129976,11 +133253,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -130032,10 +133311,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -130487,12 +133768,12 @@ export namespace Prisma {
     newValues?: string | null
     ipAddress?: string | null
     createdAt?: Date | string
-    tenant: TenantCreateNestedOneWithoutAuditLogsInput
+    tenant?: TenantCreateNestedOneWithoutAuditLogsInput
   }
 
   export type AuditLogUncheckedCreateWithoutUserInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
     action: string
     entityType: string
     entityId: string
@@ -130519,13 +133800,13 @@ export namespace Prisma {
     type: string
     isRead?: boolean
     createdAt?: Date | string
-    tenant: TenantCreateNestedOneWithoutNotificationsInput
+    tenant?: TenantCreateNestedOneWithoutNotificationsInput
     customer?: CustomerCreateNestedOneWithoutNotificationsInput
   }
 
   export type NotificationUncheckedCreateWithoutUserInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
     customerId?: string | null
     title: string
     message: string
@@ -130566,11 +133847,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -130622,10 +133905,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -130968,6 +134253,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -130999,6 +134285,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -131113,6 +134400,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -131144,6 +134432,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -131248,6 +134537,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -131279,6 +134569,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -131383,6 +134674,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -131414,6 +134706,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -131508,6 +134801,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -131539,6 +134833,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -131643,6 +134938,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -131674,6 +134970,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -131774,11 +135071,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -131830,10 +135129,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -131971,11 +135272,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -132027,10 +135330,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -132158,11 +135463,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -132214,10 +135521,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -132342,11 +135651,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -132398,10 +135709,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -132468,11 +135781,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -132524,10 +135839,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -132701,11 +136018,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -132757,10 +136076,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -132904,11 +136225,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -132960,10 +136283,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -133178,11 +136503,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -133234,10 +136561,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -133386,11 +136715,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -133442,10 +136773,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -133752,11 +137085,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -133808,10 +137143,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -135584,11 +138921,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -135640,10 +138979,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -135752,11 +139093,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -135808,10 +139151,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -136748,11 +140093,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -136804,10 +140151,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -136958,11 +140307,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -137014,10 +140365,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -137100,11 +140453,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -137156,10 +140511,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -137356,11 +140713,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -137412,10 +140771,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -138325,11 +141686,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -138381,10 +141744,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -138617,11 +141982,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -138673,10 +142040,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -139105,11 +142474,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -139161,10 +142532,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -139285,6 +142658,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -139316,6 +142690,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -139391,11 +142766,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -139447,10 +142824,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -139583,6 +142962,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -139614,6 +142994,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -139947,11 +143328,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -140003,10 +143386,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -140127,6 +143512,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -140158,6 +143544,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -140233,11 +143620,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -140289,10 +143678,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -140425,6 +143816,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -140456,6 +143848,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -140713,11 +144106,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -140769,10 +144164,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -141018,11 +144415,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -141074,10 +144473,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -141325,11 +144726,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -141381,10 +144784,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -141798,13 +145203,13 @@ export namespace Prisma {
     type: string
     isRead?: boolean
     createdAt?: Date | string
-    tenant: TenantCreateNestedOneWithoutNotificationsInput
+    tenant?: TenantCreateNestedOneWithoutNotificationsInput
     user?: UserCreateNestedOneWithoutNotificationsInput
   }
 
   export type NotificationUncheckedCreateWithoutCustomerInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
     userId?: string | null
     title: string
     message: string
@@ -141845,11 +145250,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -141901,10 +145308,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -142175,11 +145584,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -142231,10 +145642,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -142389,11 +145802,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -142445,10 +145860,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -142599,11 +146016,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -142655,10 +146074,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -142840,6 +146261,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -142871,6 +146293,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -142947,11 +146370,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -143003,10 +146428,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -143206,6 +146633,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -143237,6 +146665,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -143303,11 +146732,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -143359,10 +146790,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -143429,11 +146862,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -143485,10 +146920,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -143819,11 +147256,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -143875,10 +147314,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -143963,11 +147404,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -144019,10 +147462,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -144253,11 +147698,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -144309,10 +147756,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -144379,11 +147828,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -144435,10 +147886,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -144489,11 +147942,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -144545,10 +148000,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -144693,11 +148150,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -144749,10 +148208,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -144819,11 +148280,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -144875,10 +148338,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -145075,11 +148540,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -145131,10 +148598,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -145263,11 +148732,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -145319,10 +148790,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -145443,6 +148916,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -145474,6 +148948,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -145601,11 +149076,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -145657,10 +149134,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -145793,6 +149272,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -145824,6 +149304,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -145873,11 +149354,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -145929,10 +149412,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -146114,6 +149599,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -146145,6 +149631,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -146633,11 +150120,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -146689,10 +150178,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -146892,6 +150383,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -146923,6 +150415,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -148116,11 +151609,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -148172,10 +151667,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -148342,11 +151839,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -148398,10 +151897,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -149165,11 +152666,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -149221,10 +152724,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -149362,11 +152867,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -149418,10 +152925,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -149549,11 +153058,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -149605,10 +153116,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -149658,6 +153171,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -149689,6 +153203,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -149738,11 +153253,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -149794,10 +153311,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -149853,6 +153372,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -149884,6 +153404,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -149917,11 +153438,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -149973,10 +153496,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -150026,6 +153551,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -150057,6 +153583,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -150167,11 +153694,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -150223,10 +153752,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -150282,6 +153813,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -150313,6 +153845,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -150400,6 +153933,326 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutCustomerNestedInput
     shoppingCarts?: ShoppingCartUncheckedUpdateManyWithoutCustomerNestedInput
     wishlists?: WishlistUncheckedUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type TenantCreateWithoutPaymentsInput = {
+    id?: string
+    companyName: string
+    slug: string
+    businessEmail: string
+    businessPhone?: string | null
+    logoUrl?: string | null
+    currency?: string
+    timezone?: string
+    status?: string
+    trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
+    settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
+    branches?: BranchCreateNestedManyWithoutTenantInput
+    roles?: RoleCreateNestedManyWithoutTenantInput
+    users?: UserCreateNestedManyWithoutTenantInput
+    devices?: PosDeviceCreateNestedManyWithoutTenantInput
+    categories?: CategoryCreateNestedManyWithoutTenantInput
+    brands?: BrandCreateNestedManyWithoutTenantInput
+    products?: ProductCreateNestedManyWithoutTenantInput
+    modifiers?: ProductModifierCreateNestedManyWithoutTenantInput
+    kdsStations?: KdsStationCreateNestedManyWithoutTenantInput
+    suppliers?: SupplierCreateNestedManyWithoutTenantInput
+    purchaseOrders?: PurchaseOrderCreateNestedManyWithoutTenantInput
+    stockTransfers?: StockTransferCreateNestedManyWithoutTenantInput
+    inventoryCounts?: InventoryCountCreateNestedManyWithoutTenantInput
+    adjustments?: StockAdjustmentCreateNestedManyWithoutTenantInput
+    movements?: StockMovementCreateNestedManyWithoutTenantInput
+    customers?: CustomerCreateNestedManyWithoutTenantInput
+    transactions?: CustomerTransactionCreateNestedManyWithoutTenantInput
+    creditPayments?: CustomerCreditPaymentCreateNestedManyWithoutTenantInput
+    loyaltyPrograms?: LoyaltyProgramCreateNestedManyWithoutTenantInput
+    taxes?: TaxCreateNestedManyWithoutTenantInput
+    discounts?: DiscountCreateNestedManyWithoutTenantInput
+    coupons?: CouponCreateNestedManyWithoutTenantInput
+    paymentMethods?: PaymentMethodCreateNestedManyWithoutTenantInput
+    shifts?: ShiftCreateNestedManyWithoutTenantInput
+    orders?: OrderCreateNestedManyWithoutTenantInput
+    refunds?: RefundCreateNestedManyWithoutTenantInput
+    receiptTemplates?: ReceiptTemplateCreateNestedManyWithoutTenantInput
+    auditLogs?: AuditLogCreateNestedManyWithoutTenantInput
+    notifications?: NotificationCreateNestedManyWithoutTenantInput
+    banners?: BannerCreateNestedManyWithoutTenantInput
+    flashSales?: FlashSaleCreateNestedManyWithoutTenantInput
+    shoppingCarts?: ShoppingCartCreateNestedManyWithoutTenantInput
+    wishlists?: WishlistCreateNestedManyWithoutTenantInput
+    shippingZones?: ShippingZoneCreateNestedManyWithoutTenantInput
+    gatewayLogs?: PaymentGatewayLogCreateNestedManyWithoutTenantInput
+    apiKeys?: ApiKeyCreateNestedManyWithoutTenantInput
+    salesSummaries?: DailySalesSummaryCreateNestedManyWithoutTenantInput
+  }
+
+  export type TenantUncheckedCreateWithoutPaymentsInput = {
+    id?: string
+    companyName: string
+    slug: string
+    businessEmail: string
+    businessPhone?: string | null
+    logoUrl?: string | null
+    currency?: string
+    timezone?: string
+    status?: string
+    planId: string
+    trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
+    branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
+    roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
+    users?: UserUncheckedCreateNestedManyWithoutTenantInput
+    devices?: PosDeviceUncheckedCreateNestedManyWithoutTenantInput
+    categories?: CategoryUncheckedCreateNestedManyWithoutTenantInput
+    brands?: BrandUncheckedCreateNestedManyWithoutTenantInput
+    products?: ProductUncheckedCreateNestedManyWithoutTenantInput
+    modifiers?: ProductModifierUncheckedCreateNestedManyWithoutTenantInput
+    kdsStations?: KdsStationUncheckedCreateNestedManyWithoutTenantInput
+    suppliers?: SupplierUncheckedCreateNestedManyWithoutTenantInput
+    purchaseOrders?: PurchaseOrderUncheckedCreateNestedManyWithoutTenantInput
+    stockTransfers?: StockTransferUncheckedCreateNestedManyWithoutTenantInput
+    inventoryCounts?: InventoryCountUncheckedCreateNestedManyWithoutTenantInput
+    adjustments?: StockAdjustmentUncheckedCreateNestedManyWithoutTenantInput
+    movements?: StockMovementUncheckedCreateNestedManyWithoutTenantInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutTenantInput
+    transactions?: CustomerTransactionUncheckedCreateNestedManyWithoutTenantInput
+    creditPayments?: CustomerCreditPaymentUncheckedCreateNestedManyWithoutTenantInput
+    loyaltyPrograms?: LoyaltyProgramUncheckedCreateNestedManyWithoutTenantInput
+    taxes?: TaxUncheckedCreateNestedManyWithoutTenantInput
+    discounts?: DiscountUncheckedCreateNestedManyWithoutTenantInput
+    coupons?: CouponUncheckedCreateNestedManyWithoutTenantInput
+    paymentMethods?: PaymentMethodUncheckedCreateNestedManyWithoutTenantInput
+    shifts?: ShiftUncheckedCreateNestedManyWithoutTenantInput
+    orders?: OrderUncheckedCreateNestedManyWithoutTenantInput
+    refunds?: RefundUncheckedCreateNestedManyWithoutTenantInput
+    receiptTemplates?: ReceiptTemplateUncheckedCreateNestedManyWithoutTenantInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutTenantInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutTenantInput
+    banners?: BannerUncheckedCreateNestedManyWithoutTenantInput
+    flashSales?: FlashSaleUncheckedCreateNestedManyWithoutTenantInput
+    shoppingCarts?: ShoppingCartUncheckedCreateNestedManyWithoutTenantInput
+    wishlists?: WishlistUncheckedCreateNestedManyWithoutTenantInput
+    shippingZones?: ShippingZoneUncheckedCreateNestedManyWithoutTenantInput
+    gatewayLogs?: PaymentGatewayLogUncheckedCreateNestedManyWithoutTenantInput
+    apiKeys?: ApiKeyUncheckedCreateNestedManyWithoutTenantInput
+    salesSummaries?: DailySalesSummaryUncheckedCreateNestedManyWithoutTenantInput
+  }
+
+  export type TenantCreateOrConnectWithoutPaymentsInput = {
+    where: TenantWhereUniqueInput
+    create: XOR<TenantCreateWithoutPaymentsInput, TenantUncheckedCreateWithoutPaymentsInput>
+  }
+
+  export type SubscriptionPlanCreateWithoutPaymentsInput = {
+    id?: string
+    name: string
+    price: Decimal | DecimalJsLike | number | string
+    maxBranches?: number
+    maxUsers?: number
+    maxProducts?: number
+    billingCycle: string
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tenants?: TenantCreateNestedManyWithoutPlanInput
+  }
+
+  export type SubscriptionPlanUncheckedCreateWithoutPaymentsInput = {
+    id?: string
+    name: string
+    price: Decimal | DecimalJsLike | number | string
+    maxBranches?: number
+    maxUsers?: number
+    maxProducts?: number
+    billingCycle: string
+    allowImages?: boolean
+    allowEmailReceipts?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tenants?: TenantUncheckedCreateNestedManyWithoutPlanInput
+  }
+
+  export type SubscriptionPlanCreateOrConnectWithoutPaymentsInput = {
+    where: SubscriptionPlanWhereUniqueInput
+    create: XOR<SubscriptionPlanCreateWithoutPaymentsInput, SubscriptionPlanUncheckedCreateWithoutPaymentsInput>
+  }
+
+  export type TenantUpsertWithoutPaymentsInput = {
+    update: XOR<TenantUpdateWithoutPaymentsInput, TenantUncheckedUpdateWithoutPaymentsInput>
+    create: XOR<TenantCreateWithoutPaymentsInput, TenantUncheckedCreateWithoutPaymentsInput>
+    where?: TenantWhereInput
+  }
+
+  export type TenantUpdateToOneWithWhereWithoutPaymentsInput = {
+    where?: TenantWhereInput
+    data: XOR<TenantUpdateWithoutPaymentsInput, TenantUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type TenantUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    businessEmail?: StringFieldUpdateOperationsInput | string
+    businessPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
+    settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
+    branches?: BranchUpdateManyWithoutTenantNestedInput
+    roles?: RoleUpdateManyWithoutTenantNestedInput
+    users?: UserUpdateManyWithoutTenantNestedInput
+    devices?: PosDeviceUpdateManyWithoutTenantNestedInput
+    categories?: CategoryUpdateManyWithoutTenantNestedInput
+    brands?: BrandUpdateManyWithoutTenantNestedInput
+    products?: ProductUpdateManyWithoutTenantNestedInput
+    modifiers?: ProductModifierUpdateManyWithoutTenantNestedInput
+    kdsStations?: KdsStationUpdateManyWithoutTenantNestedInput
+    suppliers?: SupplierUpdateManyWithoutTenantNestedInput
+    purchaseOrders?: PurchaseOrderUpdateManyWithoutTenantNestedInput
+    stockTransfers?: StockTransferUpdateManyWithoutTenantNestedInput
+    inventoryCounts?: InventoryCountUpdateManyWithoutTenantNestedInput
+    adjustments?: StockAdjustmentUpdateManyWithoutTenantNestedInput
+    movements?: StockMovementUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUpdateManyWithoutTenantNestedInput
+    transactions?: CustomerTransactionUpdateManyWithoutTenantNestedInput
+    creditPayments?: CustomerCreditPaymentUpdateManyWithoutTenantNestedInput
+    loyaltyPrograms?: LoyaltyProgramUpdateManyWithoutTenantNestedInput
+    taxes?: TaxUpdateManyWithoutTenantNestedInput
+    discounts?: DiscountUpdateManyWithoutTenantNestedInput
+    coupons?: CouponUpdateManyWithoutTenantNestedInput
+    paymentMethods?: PaymentMethodUpdateManyWithoutTenantNestedInput
+    shifts?: ShiftUpdateManyWithoutTenantNestedInput
+    orders?: OrderUpdateManyWithoutTenantNestedInput
+    refunds?: RefundUpdateManyWithoutTenantNestedInput
+    receiptTemplates?: ReceiptTemplateUpdateManyWithoutTenantNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutTenantNestedInput
+    notifications?: NotificationUpdateManyWithoutTenantNestedInput
+    banners?: BannerUpdateManyWithoutTenantNestedInput
+    flashSales?: FlashSaleUpdateManyWithoutTenantNestedInput
+    shoppingCarts?: ShoppingCartUpdateManyWithoutTenantNestedInput
+    wishlists?: WishlistUpdateManyWithoutTenantNestedInput
+    shippingZones?: ShippingZoneUpdateManyWithoutTenantNestedInput
+    gatewayLogs?: PaymentGatewayLogUpdateManyWithoutTenantNestedInput
+    apiKeys?: ApiKeyUpdateManyWithoutTenantNestedInput
+    salesSummaries?: DailySalesSummaryUpdateManyWithoutTenantNestedInput
+  }
+
+  export type TenantUncheckedUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyName?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    businessEmail?: StringFieldUpdateOperationsInput | string
+    businessPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    timezone?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    planId?: StringFieldUpdateOperationsInput | string
+    trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
+    branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
+    roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
+    users?: UserUncheckedUpdateManyWithoutTenantNestedInput
+    devices?: PosDeviceUncheckedUpdateManyWithoutTenantNestedInput
+    categories?: CategoryUncheckedUpdateManyWithoutTenantNestedInput
+    brands?: BrandUncheckedUpdateManyWithoutTenantNestedInput
+    products?: ProductUncheckedUpdateManyWithoutTenantNestedInput
+    modifiers?: ProductModifierUncheckedUpdateManyWithoutTenantNestedInput
+    kdsStations?: KdsStationUncheckedUpdateManyWithoutTenantNestedInput
+    suppliers?: SupplierUncheckedUpdateManyWithoutTenantNestedInput
+    purchaseOrders?: PurchaseOrderUncheckedUpdateManyWithoutTenantNestedInput
+    stockTransfers?: StockTransferUncheckedUpdateManyWithoutTenantNestedInput
+    inventoryCounts?: InventoryCountUncheckedUpdateManyWithoutTenantNestedInput
+    adjustments?: StockAdjustmentUncheckedUpdateManyWithoutTenantNestedInput
+    movements?: StockMovementUncheckedUpdateManyWithoutTenantNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutTenantNestedInput
+    transactions?: CustomerTransactionUncheckedUpdateManyWithoutTenantNestedInput
+    creditPayments?: CustomerCreditPaymentUncheckedUpdateManyWithoutTenantNestedInput
+    loyaltyPrograms?: LoyaltyProgramUncheckedUpdateManyWithoutTenantNestedInput
+    taxes?: TaxUncheckedUpdateManyWithoutTenantNestedInput
+    discounts?: DiscountUncheckedUpdateManyWithoutTenantNestedInput
+    coupons?: CouponUncheckedUpdateManyWithoutTenantNestedInput
+    paymentMethods?: PaymentMethodUncheckedUpdateManyWithoutTenantNestedInput
+    shifts?: ShiftUncheckedUpdateManyWithoutTenantNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutTenantNestedInput
+    refunds?: RefundUncheckedUpdateManyWithoutTenantNestedInput
+    receiptTemplates?: ReceiptTemplateUncheckedUpdateManyWithoutTenantNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutTenantNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutTenantNestedInput
+    banners?: BannerUncheckedUpdateManyWithoutTenantNestedInput
+    flashSales?: FlashSaleUncheckedUpdateManyWithoutTenantNestedInput
+    shoppingCarts?: ShoppingCartUncheckedUpdateManyWithoutTenantNestedInput
+    wishlists?: WishlistUncheckedUpdateManyWithoutTenantNestedInput
+    shippingZones?: ShippingZoneUncheckedUpdateManyWithoutTenantNestedInput
+    gatewayLogs?: PaymentGatewayLogUncheckedUpdateManyWithoutTenantNestedInput
+    apiKeys?: ApiKeyUncheckedUpdateManyWithoutTenantNestedInput
+    salesSummaries?: DailySalesSummaryUncheckedUpdateManyWithoutTenantNestedInput
+  }
+
+  export type SubscriptionPlanUpsertWithoutPaymentsInput = {
+    update: XOR<SubscriptionPlanUpdateWithoutPaymentsInput, SubscriptionPlanUncheckedUpdateWithoutPaymentsInput>
+    create: XOR<SubscriptionPlanCreateWithoutPaymentsInput, SubscriptionPlanUncheckedCreateWithoutPaymentsInput>
+    where?: SubscriptionPlanWhereInput
+  }
+
+  export type SubscriptionPlanUpdateToOneWithWhereWithoutPaymentsInput = {
+    where?: SubscriptionPlanWhereInput
+    data: XOR<SubscriptionPlanUpdateWithoutPaymentsInput, SubscriptionPlanUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type SubscriptionPlanUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxUsers?: IntFieldUpdateOperationsInput | number
+    maxProducts?: IntFieldUpdateOperationsInput | number
+    billingCycle?: StringFieldUpdateOperationsInput | string
+    allowImages?: BoolFieldUpdateOperationsInput | boolean
+    allowEmailReceipts?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenants?: TenantUpdateManyWithoutPlanNestedInput
+  }
+
+  export type SubscriptionPlanUncheckedUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    maxBranches?: IntFieldUpdateOperationsInput | number
+    maxUsers?: IntFieldUpdateOperationsInput | number
+    maxProducts?: IntFieldUpdateOperationsInput | number
+    billingCycle?: StringFieldUpdateOperationsInput | string
+    allowImages?: BoolFieldUpdateOperationsInput | boolean
+    allowEmailReceipts?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenants?: TenantUncheckedUpdateManyWithoutPlanNestedInput
   }
 
   export type CustomerCreateWithoutAddressesInput = {
@@ -150541,11 +154394,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -150597,10 +154452,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -150667,11 +154524,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -150723,10 +154582,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -150777,11 +154638,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -150833,10 +154696,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -150929,11 +154794,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -150985,10 +154852,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -151255,11 +155124,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -151311,10 +155182,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -151466,11 +155339,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -151522,10 +155397,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -151859,11 +155736,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -151915,10 +155794,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -152099,11 +155980,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -152155,10 +156038,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -152335,11 +156220,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -152391,10 +156278,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -152487,11 +156376,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -152543,10 +156434,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -152716,11 +156609,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -152772,10 +156667,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -152915,11 +156812,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -152971,10 +156870,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -153104,11 +157005,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -153160,10 +157063,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -153230,11 +157135,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -153286,10 +157193,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -153340,11 +157249,13 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     plan: SubscriptionPlanCreateNestedOneWithoutTenantsInput
     settings?: TenantSettingCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnCreateNestedManyWithoutTenantInput
     branches?: BranchCreateNestedManyWithoutTenantInput
     roles?: RoleCreateNestedManyWithoutTenantInput
@@ -153396,10 +157307,12 @@ export namespace Prisma {
     status?: string
     planId: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     settings?: TenantSettingUncheckedCreateNestedOneWithoutTenantInput
+    payments?: TenantPaymentUncheckedCreateNestedManyWithoutTenantInput
     addOns?: TenantAddOnUncheckedCreateNestedManyWithoutTenantInput
     branches?: BranchUncheckedCreateNestedManyWithoutTenantInput
     roles?: RoleUncheckedCreateNestedManyWithoutTenantInput
@@ -153537,11 +157450,13 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     plan?: SubscriptionPlanUpdateOneRequiredWithoutTenantsNestedInput
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -153593,10 +157508,12 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     planId?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -153724,9 +157641,23 @@ export namespace Prisma {
     timezone?: string
     status?: string
     trialEndsAt?: Date | string | null
+    planExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+  }
+
+  export type TenantPaymentCreateManyPlanInput = {
+    id?: string
+    tenantId: string
+    amount: Decimal | DecimalJsLike | number | string
+    paymentMethod: string
+    transactionId: string
+    screenshotUrl?: string | null
+    status?: string
+    adminNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type TenantUpdateWithoutPlanInput = {
@@ -153740,10 +157671,12 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUpdateManyWithoutTenantNestedInput
     branches?: BranchUpdateManyWithoutTenantNestedInput
     roles?: RoleUpdateManyWithoutTenantNestedInput
@@ -153795,10 +157728,12 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     settings?: TenantSettingUncheckedUpdateOneWithoutTenantNestedInput
+    payments?: TenantPaymentUncheckedUpdateManyWithoutTenantNestedInput
     addOns?: TenantAddOnUncheckedUpdateManyWithoutTenantNestedInput
     branches?: BranchUncheckedUpdateManyWithoutTenantNestedInput
     roles?: RoleUncheckedUpdateManyWithoutTenantNestedInput
@@ -153850,9 +157785,49 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    planExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TenantPaymentUpdateWithoutPlanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    screenshotUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantUpdateOneRequiredWithoutPaymentsNestedInput
+  }
+
+  export type TenantPaymentUncheckedUpdateWithoutPlanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    screenshotUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantPaymentUncheckedUpdateManyWithoutPlanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    screenshotUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TenantAddOnCreateManyAddOnInput = {
@@ -153885,6 +157860,19 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantPaymentCreateManyTenantInput = {
+    id?: string
+    planId: string
+    amount: Decimal | DecimalJsLike | number | string
+    paymentMethod: string
+    transactionId: string
+    screenshotUrl?: string | null
+    status?: string
+    adminNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type TenantAddOnCreateManyTenantInput = {
@@ -153925,6 +157913,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -154331,6 +158320,45 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type TenantPaymentUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    screenshotUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plan?: SubscriptionPlanUpdateOneRequiredWithoutPaymentsNestedInput
+  }
+
+  export type TenantPaymentUncheckedUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    screenshotUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TenantPaymentUncheckedUpdateManyWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    screenshotUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    adminNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TenantAddOnUpdateWithoutTenantInput = {
     id?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
@@ -154470,6 +158498,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -154500,6 +158529,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -154529,6 +158559,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -155821,6 +159852,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -156043,6 +160075,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -156073,6 +160106,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -156102,6 +160136,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -156776,6 +160811,7 @@ export namespace Prisma {
     name: string
     email: string
     passwordHash?: string | null
+    pinCodeHash?: string | null
     phone?: string | null
     addressLine?: string | null
     imageUrl?: string | null
@@ -156811,6 +160847,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -156842,6 +160879,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -156871,6 +160909,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCodeHash?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -157009,7 +161048,7 @@ export namespace Prisma {
 
   export type AuditLogCreateManyUserInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
     action: string
     entityType: string
     entityId: string
@@ -157021,7 +161060,7 @@ export namespace Prisma {
 
   export type NotificationCreateManyUserInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
     customerId?: string | null
     title: string
     message: string
@@ -157361,12 +161400,12 @@ export namespace Prisma {
     newValues?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    tenant?: TenantUpdateOneRequiredWithoutAuditLogsNestedInput
+    tenant?: TenantUpdateOneWithoutAuditLogsNestedInput
   }
 
   export type AuditLogUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     entityType?: StringFieldUpdateOperationsInput | string
     entityId?: StringFieldUpdateOperationsInput | string
@@ -157378,7 +161417,7 @@ export namespace Prisma {
 
   export type AuditLogUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     entityType?: StringFieldUpdateOperationsInput | string
     entityId?: StringFieldUpdateOperationsInput | string
@@ -157395,13 +161434,13 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     isRead?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    tenant?: TenantUpdateOneRequiredWithoutNotificationsNestedInput
+    tenant?: TenantUpdateOneWithoutNotificationsNestedInput
     customer?: CustomerUpdateOneWithoutNotificationsNestedInput
   }
 
   export type NotificationUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
@@ -157412,7 +161451,7 @@ export namespace Prisma {
 
   export type NotificationUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
@@ -158956,7 +162995,7 @@ export namespace Prisma {
 
   export type NotificationCreateManyCustomerInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
     userId?: string | null
     title: string
     message: string
@@ -159355,13 +163394,13 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     isRead?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    tenant?: TenantUpdateOneRequiredWithoutNotificationsNestedInput
+    tenant?: TenantUpdateOneWithoutNotificationsNestedInput
     user?: UserUpdateOneWithoutNotificationsNestedInput
   }
 
   export type NotificationUncheckedUpdateWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
@@ -159372,7 +163411,7 @@ export namespace Prisma {
 
   export type NotificationUncheckedUpdateManyWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
     userId?: NullableStringFieldUpdateOperationsInput | string | null
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string

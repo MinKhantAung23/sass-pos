@@ -16,17 +16,20 @@ datasource db {
 // ==========================================
 
 model SubscriptionPlan {
-  id           String   @id @default(uuid())
-  name         String // 'FREE, PRO, ENTERPRISE'
-  price        Decimal  @db.Decimal(12, 2)
-  maxBranches  Int      @default(1) @map("max_branches")
-  maxUsers     Int      @default(3) @map("max_users")
-  maxProducts  Int      @default(200) @map("max_products")
-  billingCycle String   @map("billing_cycle") // 'MONTHLY, YEARLY'
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  id                 String   @id @default(uuid())
+  name               String // 'FREE, PRO, ENTERPRISE'
+  price              Decimal  @db.Decimal(12, 2)
+  maxBranches        Int      @default(1) @map("max_branches")
+  maxUsers           Int      @default(3) @map("max_users")
+  maxProducts        Int      @default(200) @map("max_products")
+  billingCycle       String   @map("billing_cycle") // 'MONTHLY, YEARLY'
+  allowImages        Boolean  @default(false)
+  allowEmailReceipts Boolean  @default(false)
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
 
-  tenants Tenant[]
+  tenants  Tenant[]
+  payments TenantPayment[]
 
   @@map("subscription_plans")
 }
@@ -72,12 +75,14 @@ model Tenant {
   status        String    @default("ACTIVE") // 'ACTIVE, SUSPENDED'
   planId        String    @map("plan_id")
   trialEndsAt   DateTime? @map("trial_ends_at")
+  planExpiresAt DateTime? @map("plan_expires_at")
   createdAt     DateTime  @default(now()) @map("created_at")
   updatedAt     DateTime  @updatedAt @map("updated_at")
   deletedAt     DateTime? @map("deleted_at")
 
   plan             SubscriptionPlan        @relation(fields: [planId], references: [id])
   settings         TenantSetting?
+  payments         TenantPayment[]
   addOns           TenantAddOn[]
   branches         Branch[]
   roles            Role[]
@@ -133,6 +138,15 @@ model TenantSetting {
   tenant Tenant @relation(fields: [tenantId], references: [id])
 
   @@map("tenant_settings")
+}
+
+model PlatformSetting {
+  id             String   @id @default(uuid())
+  privacyPolicy  String?  @map("privacy_policy") @db.Text
+  termsOfService String?  @map("terms_of_service") @db.Text
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("platform_settings")
 }
 
 model Branch {
@@ -225,6 +239,7 @@ model User {
   name            String
   email           String    @unique
   passwordHash    String?   @map("password_hash")
+  pinCodeHash     String?   @map("pin_code_hash")
   phone           String?
   addressLine     String?   @map("address_line") @db.Text
   imageUrl        String?   @map("image_url")
@@ -1276,7 +1291,7 @@ model ReceiptTemplate {
 
 model AuditLog {
   id         String   @id @default(uuid())
-  tenantId   String   @map("tenant_id")
+  tenantId   String?  @map("tenant_id")
   userId     String?  @map("user_id")
   action     String
   entityType String   @map("entity_type")
@@ -1286,8 +1301,8 @@ model AuditLog {
   ipAddress  String?  @map("ip_address")
   createdAt  DateTime @default(now()) @map("created_at")
 
-  tenant Tenant @relation(fields: [tenantId], references: [id])
-  user   User?  @relation(fields: [userId], references: [id])
+  tenant Tenant? @relation(fields: [tenantId], references: [id])
+  user   User?   @relation(fields: [userId], references: [id])
 
   @@index([tenantId])
   @@index([entityType, entityId])
@@ -1296,7 +1311,7 @@ model AuditLog {
 
 model Notification {
   id         String   @id @default(uuid())
-  tenantId   String   @map("tenant_id")
+  tenantId   String?  @map("tenant_id")
   userId     String?  @map("user_id")
   customerId String?  @map("customer_id")
   title      String
@@ -1305,13 +1320,34 @@ model Notification {
   isRead     Boolean  @default(false) @map("is_read")
   createdAt  DateTime @default(now()) @map("created_at")
 
-  tenant   Tenant    @relation(fields: [tenantId], references: [id])
+  tenant   Tenant?   @relation(fields: [tenantId], references: [id])
   user     User?     @relation(fields: [userId], references: [id])
   customer Customer? @relation(fields: [customerId], references: [id])
 
   @@index([tenantId, userId])
   @@index([customerId])
   @@map("notifications")
+}
+
+model TenantPayment {
+  id            String   @id @default(uuid())
+  tenantId      String   @map("tenant_id")
+  planId        String   @map("plan_id")
+  amount        Decimal  @db.Decimal(12, 2)
+  paymentMethod String   @map("payment_method")
+  transactionId String   @map("transaction_id")
+  screenshotUrl String?  @map("screenshot_url")
+  status        String   @default("PENDING") // PENDING, COMPLETED, REJECTED
+  adminNote     String?  @map("admin_note") @db.Text
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  tenant Tenant           @relation(fields: [tenantId], references: [id])
+  plan   SubscriptionPlan @relation(fields: [planId], references: [id])
+
+  @@index([tenantId])
+  @@index([status])
+  @@map("tenant_payments")
 }
 
 // ==========================================

@@ -128,6 +128,8 @@ exports.Prisma.SubscriptionPlanScalarFieldEnum = {
   maxUsers: 'maxUsers',
   maxProducts: 'maxProducts',
   billingCycle: 'billingCycle',
+  allowImages: 'allowImages',
+  allowEmailReceipts: 'allowEmailReceipts',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -162,6 +164,7 @@ exports.Prisma.TenantScalarFieldEnum = {
   status: 'status',
   planId: 'planId',
   trialEndsAt: 'trialEndsAt',
+  planExpiresAt: 'planExpiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -174,6 +177,13 @@ exports.Prisma.TenantSettingScalarFieldEnum = {
   termsOfService: 'termsOfService',
   returnPolicy: 'returnPolicy',
   socialLinksJson: 'socialLinksJson',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PlatformSettingScalarFieldEnum = {
+  id: 'id',
+  privacyPolicy: 'privacyPolicy',
+  termsOfService: 'termsOfService',
   updatedAt: 'updatedAt'
 };
 
@@ -223,6 +233,7 @@ exports.Prisma.UserScalarFieldEnum = {
   name: 'name',
   email: 'email',
   passwordHash: 'passwordHash',
+  pinCodeHash: 'pinCodeHash',
   phone: 'phone',
   addressLine: 'addressLine',
   imageUrl: 'imageUrl',
@@ -827,6 +838,20 @@ exports.Prisma.NotificationScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.TenantPaymentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  planId: 'planId',
+  amount: 'amount',
+  paymentMethod: 'paymentMethod',
+  transactionId: 'transactionId',
+  screenshotUrl: 'screenshotUrl',
+  status: 'status',
+  adminNote: 'adminNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.CustomerAddressScalarFieldEnum = {
   id: 'id',
   customerId: 'customerId',
@@ -975,6 +1000,7 @@ exports.Prisma.ModelName = {
   TenantAddOn: 'TenantAddOn',
   Tenant: 'Tenant',
   TenantSetting: 'TenantSetting',
+  PlatformSetting: 'PlatformSetting',
   Branch: 'Branch',
   Role: 'Role',
   Permission: 'Permission',
@@ -1033,6 +1059,7 @@ exports.Prisma.ModelName = {
   ReceiptTemplate: 'ReceiptTemplate',
   AuditLog: 'AuditLog',
   Notification: 'Notification',
+  TenantPayment: 'TenantPayment',
   CustomerAddress: 'CustomerAddress',
   Banner: 'Banner',
   FlashSale: 'FlashSale',
